@@ -1247,6 +1247,12 @@ body.light-theme{
   overflow: hidden;
 }
 
+/* Espaço ENTRE o card de contatos (1) e o formulário (2) */
+.contact-glass.left {
+  margin-bottom: 2.6rem;
+}
+
+
 /* halo cromado (borda premium) */
 .contact-glass::before{
   content:"";
@@ -1446,6 +1452,27 @@ body.light-theme .btn-ig{
   </style>
 </head>
 
+<!-- Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDELW3z8Wd7vMNNS9szLoPL4heyINJTtqE",
+    authDomain: "wdl-web-developer.firebaseapp.com",
+    projectId: "wdl-web-developer",
+    storageBucket: "wdl-web-developer.firebasestorage.app",
+    messagingSenderId: "483227150358",
+    appId: "1:483227150358:web:a9bec2c7db227763eced37"
+  };
+
+  // Inicializa Firebase
+  const app = initializeApp(firebaseConfig);
+
+  console.log("🔥 Firebase conectado com sucesso", app);
+</script>
+
+
+
 <body>
   <div class="page">
 
@@ -1456,8 +1483,8 @@ body.light-theme .btn-ig{
           <div class="logo">
             <img src="img/logo-wdl-png.png" alt="WDL Web Developer" class="logo-image" />
             <div>
-              <div class="logo-text-main">Web Developer</div>
-              <div class="logo-text-sub">Criando o futuro digital</div>
+              <div class="logo-text-main">Estudio Digital</div>
+              <div class="logo-text-sub">WEB DEVELOPER</div>
             </div>
           </div>
 
