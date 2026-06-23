@@ -1,2695 +1,661 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <title>WDL | Estudio Digital</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="WDL - Estúdio de desenvolvimento front-end focado em sites profissionais, landing pages, cardápios digitais, convites digitais e anúncios de eventos." />
+<meta charset="utf-8"/>
+<title>WDL | Soluções Digitais Premium</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="WDL - Sites profissionais, cardápios digitais e apps de agendamento com visual premium, navegação intuitiva e foco em captação de clientes." name="description"/>
+<!-- Fontes -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="style.css" rel="stylesheet"/>
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
-  <!-- Fontes -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- EmailJS -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-  <style>
-    :root {
-      /* Tema DARK padrão: preto + roxo */
-      --bg-main: #050816;
-      --bg-card: #070b1f;
-      --primary: #8b5cf6;         /* roxo principal */
-      --primary-soft: rgba(139, 92, 246, 0.18);
-      --accent-pink: #ec4899;
-      --text-main: #f9fafb;
-      --text-soft: #9ca3af;
-      --border-soft: #1f2937;
-      --shadow-soft: 0 22px 60px rgba(0, 0, 0, 0.75);
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-pill: 999px;
-
-      /* extras */
-      --whats: #22c55e;
-      --whats2: #16a34a;
-      --ig1: #f58529;
-      --ig2: #dd2a7b;
-
-      /* novos (premium) */
-      --glass-bg: rgba(15,23,42,.46);
-      --glass-border: rgba(255,255,255,.10);
-      --glass-inner: rgba(255,255,255,.06);
-      --glass-shadow: 0 30px 80px rgba(0,0,0,.45);
-      --chrome-1: rgba(139,92,246,.55);
-      --chrome-2: rgba(236,72,153,.38);
-      --chrome-3: rgba(56,189,248,.24);
-      --line: rgba(148,163,184,.18);
-
-      --ease-out: cubic-bezier(.2,.8,.2,1);
-    }
-
-    /* TEMA LIGHT - MELHORADO COM MAIS CORES */
-    body.light-theme {
-      --bg-main: #f0f4ff; /* Azul bem claro em vez de branco puro */
-      --bg-card: #ffffff;
-      --primary: #7c3aed;
-      --primary-soft: rgba(124, 58, 237, 0.15); /* Mais visível */
-      --accent-pink: #db2777;
-      --text-main: #1e293b; /* Azul escuro em vez de preto puro */
-      --text-soft: #475569;
-      --border-soft: #cbd5e1;
-      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.15); /* Mais perceptível */
-
-      /* Glass reajustado - mais cor */
-      --glass-bg: rgba(240, 244, 255, 0.95); /* Fundo azulado */
-      --glass-border: rgba(124, 58, 237, 0.15);
-      --glass-inner: rgba(124, 58, 237, 0.05);
-      --glass-shadow: 0 22px 60px rgba(124, 58, 237, 0.1);
-      --line: rgba(124, 58, 237, 0.1);
-      
-      /* Cores dos gradientes mais suaves */
-      --chrome-1: rgba(124, 58, 237, 0.2); /* Mais forte */
-      --chrome-2: rgba(219, 39, 119, 0.15);
-      --chrome-3: rgba(56, 189, 248, 0.12);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    img { max-width: 100%; display: block; }
-    a { text-decoration: none; color: inherit; }
-
-    body {
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg-main);
-      color: var(--text-main);
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-      transition: background-color 0.3s ease;
-    }
-
-    /* Ajuste do fundo para tema dark */
-    body:not(.light-theme) {
-      background:
-        radial-gradient(circle at top left, rgba(124, 58, 237, 0.35) 0, transparent 55%),
-        radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.9) 0, transparent 55%),
-        var(--bg-main);
-    }
-
-    /* Ajuste do fundo para tema light - COM MAIS COR */
-    body.light-theme {
-      background:
-        radial-gradient(circle at top left, rgba(124, 58, 237, 0.1) 0, transparent 55%),
-        radial-gradient(circle at bottom right, rgba(219, 39, 119, 0.08) 0, transparent 55%),
-        var(--bg-main);
-    }
-
-    /* ===== BACKGROUND BLOBS (sutil, premium) - ajustado para light theme ===== */
-    .bg-blobs {
-      position: fixed;
-      inset: -20%;
-      pointer-events: none;
-      z-index: -1;
-      opacity: 0.55;
-      filter: blur(40px);
-    }
-    
-    body.light-theme .bg-blobs {
-      opacity: 0.25; /* Mais suave no tema light */
-    }
-    
-    .blob {
-      position: absolute;
-      width: 520px;
-      height: 520px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 30% 30%, rgba(139,92,246,.38), transparent 60%),
-                  radial-gradient(circle at 70% 70%, rgba(236,72,153,.22), transparent 60%);
-      transform: translate3d(0,0,0);
-      animation: floatBlob 12s var(--ease-out) infinite alternate;
-    }
-    
-    body.light-theme .blob {
-      background: radial-gradient(circle at 30% 30%, rgba(124, 58, 237, 0.15), transparent 60%),
-                  radial-gradient(circle at 70% 70%, rgba(219, 39, 119, 0.1), transparent 60%);
-    }
-    
-    .blob.b2 {
-      left: 55%;
-      top: 35%;
-      width: 560px;
-      height: 560px;
-      opacity: 0.7;
-      animation-duration: 16s;
-    }
-    .blob.b3{
-      left: 10%;
-      top: 60%;
-      width: 460px;
-      height: 460px;
-      opacity: 0.55;
-      animation-duration: 18s;
-    }
-    @keyframes floatBlob {
-      from { transform: translate3d(-10px, -10px, 0) scale(1); }
-      to   { transform: translate3d(30px, 25px, 0) scale(1.06); }
-    }
-
-    /* Preferências de movimento */
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .blob { animation: none; }
-      .reveal { transition: none !important; transform: none !important; opacity: 1 !important; }
-    }
-
-    .page {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* ===== SCROLL PROGRESS BAR ===== */
-    .progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 100%;
-      background: transparent;
-      z-index: 60;
-    }
-    .progress > i {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--accent-pink));
-      border-radius: 999px;
-      box-shadow: 0 0 22px rgba(139,92,246,.35);
-    }
-
-    /* ===== HEADER ===== */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(20px);
-      background: linear-gradient(
-        to bottom,
-        rgba(5, 8, 22, 0.96),
-        rgba(5, 8, 22, 0.9)
-      );
-      border-bottom: 1px solid rgba(15, 23, 42, 0.9);
-      transition: all 0.3s ease;
-    }
-    
-    body.light-theme header {
-      background: linear-gradient(
-        to bottom,
-        rgba(240, 244, 255, 0.98),
-        rgba(240, 244, 255, 0.95)
-      );
-      border-bottom: 1px solid rgba(124, 58, 237, 0.15);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 0;
-      gap: 1.5rem;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      user-select: none;
-    }
-
-    .logo-image {
-      height: 80px;
-      width: auto;
-      display: block;
-      filter: drop-shadow(0 12px 20px rgba(0,0,0,.35));
-    }
-    
-    body.light-theme .logo-image {
-      filter: drop-shadow(0 8px 16px rgba(124, 58, 237, 0.2));
-    }
-
-    .logo-text-main {
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      color: var(--text-main);
-    }
-
-    .logo-text-sub {
-      font-size: 0.75rem;
-      color: var(--text-soft);
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 1.75rem;
-      font-size: 0.9rem;
-    }
-
-    nav a {
-      position: relative;
-      color: var(--text-soft);
-      font-weight: 500;
-      padding-bottom: 0.1rem;
-      transition: color .15s ease;
-    }
-
-    nav a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -0.2rem;
-      height: 2px;
-      width: 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--primary), var(--accent-pink));
-      transition: width 0.2s ease;
-    }
-
-    nav a:hover {
-      color: var(--text-main);
-    }
-
-    nav a:hover::after {
-      width: 100%;
-    }
-
-    .btn-header-cta {
-      padding: 0.55rem 1.3rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(148, 163, 184, 0.6);
-      background: linear-gradient(135deg, var(--primary), #a855f7);
-      color: #f9fafb;
-      font-size: 0.85rem;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      box-shadow: 0 14px 35px rgba(88, 28, 135, 0.85);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-      cursor: pointer;
-      will-change: transform;
-    }
-    
-    body.light-theme .btn-header-cta {
-      box-shadow: 0 14px 35px rgba(124, 58, 237, 0.25);
-      border-color: rgba(124, 58, 237, 0.3);
-    }
-
-    .btn-header-cta span.icon { font-size: 1.1rem; }
-
-    .btn-header-cta:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.05);
-      box-shadow: 0 18px 44px rgba(88, 28, 135, 0.95);
-    }
-    
-    body.light-theme .btn-header-cta:hover {
-      box-shadow: 0 18px 44px rgba(124, 58, 237, 0.35);
-    }
-
-    .nav-desktop {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    /* ===== TOGGLE DE TEMA ===== */
-    .theme-toggle {
-      padding: 0.45rem 0.9rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(148, 163, 184, 0.7);
-      background: rgba(15, 23, 42, 0.85);
-      color: #e5e7eb;
-      font-size: 0.78rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.7);
-      will-change: transform;
-    }
-
-    .theme-toggle span.icon { font-size: 1rem; }
-
-    body.light-theme .theme-toggle {
-      background: rgba(240, 244, 255, 0.95);
-      color: #1e293b;
-      border-color: rgba(124, 58, 237, 0.3);
-      box-shadow: 0 10px 25px rgba(124, 58, 237, 0.15);
-    }
-
-    .theme-toggle:hover { transform: translateY(-1px); }
-
-    /* ===== MENU MOBILE ===== */
-    .nav-mobile-toggle {
-      display: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      border: 1px solid var(--border-soft);
-      background: rgba(15, 23, 42, 0.9);
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    body.light-theme .nav-mobile-toggle {
-      background: rgba(240, 244, 255, 0.9);
-      border-color: rgba(124, 58, 237, 0.2);
-    }
-
-    .nav-mobile-toggle span {
-      display: block;
-      width: 16px;
-      height: 2px;
-      border-radius: 999px;
-      background: var(--text-main);
-      position: relative;
-    }
-
-    .nav-mobile-toggle span::before,
-    .nav-mobile-toggle span::after {
-      content: "";
-      width: 16px;
-      height: 2px;
-      background: var(--text-main);
-      border-radius: 999px;
-      position: absolute;
-      left: 0;
-    }
-
-    .nav-mobile-toggle span::before { top: -5px; }
-    .nav-mobile-toggle span::after { bottom: -5px; }
-
-    .nav-mobile {
-      display: none;
-      flex-direction: column;
-      gap: 0.75rem;
-      padding: 0 0 1rem 0;
-      font-size: 0.95rem;
-    }
-
-    .nav-mobile a { color: var(--text-soft); }
-    .nav-mobile a:hover { color: var(--text-main); }
-
-    /* ===== HERO ===== */
-    .hero { 
-      padding: 4.6rem 0 3.6rem; 
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .hero-grid {
-      display: block;
-    }
-
-    .hero-title {
-      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: clamp(2.2rem, 4vw, 3rem);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
-    }
-
-    .hero-title span.highlight {
-      background: linear-gradient(120deg, var(--primary), var(--accent-pink));
-      -webkit-background-clip: text;
-      color: transparent;
-      position: relative;
-      white-space: nowrap;
-    }
-
-    .hero-title span.highlight::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -0.25rem;
-      width: 100%;
-      height: 3px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.8));
-    }
-    
-    body.light-theme .hero-title span.highlight::after {
-      background: linear-gradient(90deg, rgba(124, 58, 237, 0.3), rgba(219, 39, 119, 0.5));
-    }
-
-    .hero-subtitle {
-      font-size: 0.98rem;
-      color: var(--text-soft);
-      max-width: 36rem;
-      margin-bottom: 1.8rem;
-    }
-
-    .hero-subtitle strong {
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      padding: 0.85rem 1.5rem;
-      border-radius: var(--radius-pill);
-      border: none;
-      background: linear-gradient(135deg, var(--primary), #a855f7);
-      color: #f9fafb;
-      font-size: 0.92rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.85);
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-      will-change: transform;
-    }
-    
-    body.light-theme .btn-primary {
-      box-shadow: 0 18px 46px rgba(124, 58, 237, 0.25);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.9);
-    }
-    
-    body.light-theme .btn-primary:hover {
-      box-shadow: 0 24px 56px rgba(124, 58, 237, 0.35);
-    }
-
-    .btn-outline {
-      padding: 0.8rem 1.4rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(148, 163, 184, 0.9);
-      background: rgba(15, 23, 42, 0.9);
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      color: var(--text-main);
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.8);
-      will-change: transform;
-    }
-
-    body.light-theme .btn-outline {
-      background: rgba(240, 244, 255, 0.95);
-      border-color: rgba(124, 58, 237, 0.25);
-      box-shadow: 0 12px 26px rgba(124, 58, 237, 0.15);
-    }
-
-    .btn-outline:hover { transform: translateY(-1px); }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      font-size: 0.82rem;
-      color: var(--text-soft);
-    }
-
-    .hero-meta-item strong {
-      display: block;
-      color: var(--text-main);
-      font-size: 0.9rem;
-      margin-bottom: 0.1rem;
-    }
-
-    /* ===== SEÇÕES GENÉRICAS ===== */
-    section { padding: 3.7rem 0; }
-
-    .section-header {
-      margin-bottom: 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .section-title-block { max-width: 540px; }
-
-    .section-tag {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--primary);
-      font-weight: 700;
-      margin-bottom: 0.4rem;
-    }
-    
-    body.light-theme .section-tag {
-      color: var(--primary);
-      background: rgba(124, 58, 237, 0.1);
-      padding: 0.4rem 0.8rem;
-      border-radius: var(--radius-pill);
-      display: inline-block;
-      margin-bottom: 0.8rem;
-    }
-
-    .section-title {
-      font-family: "Poppins", system-ui, sans-serif;
-      font-size: 1.4rem;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.35rem;
-    }
-
-    .section-sub { font-size: 0.9rem; color: var(--text-soft); }
-    .section-note { font-size: 0.82rem; color: var(--text-soft); max-width: 290px; }
-
-    /* ===== REVEAL ON SCROLL ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity .55s var(--ease-out), transform .55s var(--ease-out);
-      will-change: transform, opacity;
-    }
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .stagger > * {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity .55s var(--ease-out), transform .55s var(--ease-out);
-    }
-    .stagger.in > * {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .stagger.in > *:nth-child(1){ transition-delay: .02s; }
-    .stagger.in > *:nth-child(2){ transition-delay: .08s; }
-    .stagger.in > *:nth-child(3){ transition-delay: .14s; }
-    .stagger.in > *:nth-child(4){ transition-delay: .20s; }
-
-    /* ===== SERVIÇOS ===== */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.4rem;
-    }
-
-    .service-card {
-      background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      padding: 1.3rem 1.2rem;
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      transition: transform .18s var(--ease-out), border-color .18s var(--ease-out), box-shadow .18s var(--ease-out), background .18s var(--ease-out);
-      will-change: transform;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    body.light-theme .service-card {
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
-    }
-    
-    .service-card::after{
-      content:"";
-      position:absolute;
-      inset:-40%;
-      background:
-        radial-gradient(circle at 20% 10%, rgba(139,92,246,.10), transparent 55%),
-        radial-gradient(circle at 80% 90%, rgba(236,72,153,.08), transparent 60%);
-      opacity: .9;
-      pointer-events:none;
-    }
-    
-    body.light-theme .service-card::after {
-      background:
-        radial-gradient(circle at 20% 10%, rgba(124,58,237,.05), transparent 55%),
-        radial-gradient(circle at 80% 90%, rgba(219,39,119,.04), transparent 60%);
-    }
-    
-    .service-card > *{ position:relative; z-index:1; }
-
-    .service-card:hover{
-      transform: translateY(-4px);
-      border-color: rgba(139,92,246,.35);
-      box-shadow: 0 30px 80px rgba(0,0,0,.55);
-    }
-    
-    body.light-theme .service-card:hover{
-      border-color: rgba(124,58,237,.4);
-      box-shadow: 0 25px 60px rgba(124, 58, 237, 0.15);
-      background: linear-gradient(to bottom, #ffffff, #f8faff);
-    }
-
-    .service-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      background: var(--primary-soft);
-      color: var(--primary);
-      margin-bottom: 0.1rem;
-    }
-
-    .service-title { font-size: 0.98rem; font-weight: 700; }
-    .service-desc { font-size: 0.86rem; color: var(--text-soft); flex: 1; }
-
-    .service-pill {
-      font-size: 0.78rem;
-      color: #f5f3ff;
-      background: rgba(139, 92, 246, 0.22);
-      border-radius: var(--radius-pill);
-      padding: 0.25rem 0.7rem;
-      align-self: flex-start;
-    }
-    
-    body.light-theme .service-pill {
-      color: #4c1d95;
-      background: rgba(124, 58, 237, 0.1);
-    }
-
-    /* ===== RESULTADOS (NOVO) ===== */
-    .stats-grid{
-      display:grid;
-      grid-template-columns: repeat(4, minmax(0,1fr));
-      gap: 1.1rem;
-      margin-top: 1.2rem;
-    }
-    
-    .stat{
-      background: linear-gradient(180deg, var(--glass-bg), rgba(2,6,23,.16));
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 1rem 1rem;
-      box-shadow: var(--glass-shadow);
-      position: relative;
-      overflow:hidden;
-    }
-    
-    body.light-theme .stat {
-      box-shadow: 0 22px 60px rgba(2,6,23,.04);
-    }
-    
-    .stat::before{
-      content:"";
-      position:absolute;
-      inset:-1px;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(135deg, var(--chrome-1), var(--chrome-2), var(--chrome-3));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: .35;
-      pointer-events:none;
-    }
-    
-    body.light-theme .stat::before {
-      opacity: .2;
-    }
-    
-    .stat h3{
-      font-size: 1.35rem;
-      letter-spacing: -0.03em;
-      margin-bottom: .15rem;
-      font-family: "Poppins", system-ui, sans-serif;
-    }
-    
-    .stat p{
-      color: var(--text-soft);
-      font-size: .85rem;
-      line-height: 1.35;
-    }
-    
-    .stat small{
-      display:inline-block;
-      margin-top: .55rem;
-      color: var(--text-soft);
-      font-size: .75rem;
-      opacity: .9;
-    }
-
-    /* ===== PROJETOS ===== */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background: var(--bg-card);
-      border-radius: 20px;
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform .18s var(--ease-out), border-color .18s var(--ease-out), box-shadow .18s var(--ease-out);
-      will-change: transform;
-    }
-    
-    body.light-theme .project-card {
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
-    }
-    
-    .project-card:hover{
-      transform: translateY(-4px);
-      border-color: rgba(236,72,153,.22);
-      box-shadow: 0 30px 80px rgba(0,0,0,.55);
-    }
-    
-    body.light-theme .project-card:hover {
-      border-color: rgba(219, 39, 119, 0.3);
-      box-shadow: 0 25px 60px rgba(219, 39, 119, 0.12);
-    }
-
-    .project-thumb {
-      height: 170px;
-      background: linear-gradient(135deg, #4c1d95, #a855f7);
-      position: relative;
-      overflow: hidden;
-    }
-    
-    body.light-theme .project-thumb {
-      background: linear-gradient(135deg, #7c3aed, #a855f7);
-    }
-    
-    .project-thumb::after{
-      content:"";
-      position:absolute;
-      inset:-60%;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255,255,255,.20), transparent 60%),
-        radial-gradient(circle at 80% 90%, rgba(236,72,153,.18), transparent 60%);
-      transform: rotate(12deg);
-      opacity:.8;
-      pointer-events:none;
-    }
-    
-    body.light-theme .project-thumb::after {
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255,255,255,.30), transparent 60%),
-        radial-gradient(circle at 80% 90%, rgba(219,39,119,.15), transparent 60%);
-    }
-
-    .project-label {
-      position: absolute;
-      left: 1rem;
-      top: 1rem;
-      padding: 0.3rem 0.7rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.75rem;
-      background: rgba(15, 23, 42, 0.8);
-      color: #e5edff;
-      border: 1px solid rgba(148,163,184,.25);
-      backdrop-filter: blur(8px);
-    }
-    
-    body.light-theme .project-label {
-      background: rgba(255, 255, 255, 0.9);
-      color: #1e293b;
-      border-color: rgba(203, 213, 225, 0.6);
-    }
-
-    .project-body {
-      padding: 1.15rem 1.2rem 1.1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .project-title { font-size: 0.98rem; font-weight: 700; }
-    .project-desc { font-size: 0.86rem; color: var(--text-soft); }
-
-    .project-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      margin-top: 0.3rem;
-      gap: .8rem;
-    }
-
-    .project-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-
-    .project-tag {
-      padding: 0.12rem 0.55rem;
-      border-radius: var(--radius-pill);
-      background: rgba(31, 41, 55, 0.8);
-      color: #e5e7eb;
-      border: 1px solid rgba(148,163,184,.12);
-    }
-
-    body.light-theme .project-tag {
-      background: rgba(226, 232, 240, 0.9);
-      color: #111827;
-      border-color: rgba(203, 213, 225, 0.6);
-    }
-
-    /* ===== PROCESSO (NOVO) ===== */
-    .process-grid{
-      display:grid;
-      grid-template-columns: repeat(3, minmax(0,1fr));
-      gap: 1.2rem;
-      margin-top: 1rem;
-    }
-    
-    .step{
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      box-shadow: var(--shadow-soft);
-      padding: 1.1rem 1.1rem;
-      position: relative;
-      overflow:hidden;
-      transition: transform .18s var(--ease-out), border-color .18s var(--ease-out), background .18s var(--ease-out);
-      will-change: transform;
-    }
-    
-    body.light-theme .step {
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
-    }
-    
-    .step:hover{ 
-      transform: translateY(-3px); 
-      border-color: rgba(139,92,246,.30); 
-    }
-    
-    body.light-theme .step:hover {
-      border-color: rgba(124,58,237,.4);
-      background: linear-gradient(to bottom, #ffffff, #f8faff);
-    }
-    
-    .step .k{
-      display:flex; align-items:center; justify-content:space-between; gap:.75rem;
-      margin-bottom: .55rem;
-    }
-    
-    .step .num{
-      width: 34px; height: 34px; border-radius: 12px;
-      display:flex; align-items:center; justify-content:center;
-      background: rgba(139,92,246,.14);
-      border: 1px solid rgba(139,92,246,.22);
-      font-weight: 800;
-      color: var(--text-main);
-      font-family: "Poppins", system-ui, sans-serif;
-    }
-    
-    body.light-theme .step .num {
-      background: rgba(124, 58, 237, 0.1);
-      border-color: rgba(124, 58, 237, 0.2);
-    }
-    
-    .step h3{ font-size: .98rem; font-weight: 800; }
-    .step p{ color: var(--text-soft); font-size: .88rem; line-height: 1.45; }
-
-    /* ===== DEPOIMENTOS (NOVO) ===== */
-    .testimonial {
-      position: relative;
-      border-radius: 26px;
-      padding: 1.2rem;
-      background: linear-gradient(180deg, var(--glass-bg), rgba(2,6,23,.22));
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      overflow: hidden;
-    }
-    
-    body.light-theme .testimonial {
-      box-shadow: 0 22px 60px rgba(2,6,23,.04);
-    }
-    
-    .testimonial::before{
-      content:"";
-      position:absolute; inset:-1px;
-      border-radius: inherit; padding:1px;
-      background: linear-gradient(135deg, var(--chrome-1), var(--chrome-2), var(--chrome-3));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: .40;
-      pointer-events:none;
-    }
-    
-    body.light-theme .testimonial::before {
-      opacity: .20;
-    }
-    
-    .t-top{ display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom: .9rem; }
-    .t-chip{
-      display:inline-flex; align-items:center; gap:.5rem;
-      padding:.4rem .8rem;
-      border-radius: 999px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(148,163,184,.18);
-      color: var(--text-soft);
-      font-size: .78rem;
-    }
-    
-    body.light-theme .t-chip {
-      background: rgba(255,255,255,.9);
-      border-color: rgba(203,213,225,.5);
-    }
-    
-    .t-nav{ display:flex; gap:.5rem; }
-    .t-btn{
-      width: 38px; height: 38px;
-      border-radius: 14px;
-      border: 1px solid rgba(148,163,184,.22);
-      background: rgba(255,255,255,.06);
-      color: var(--text-main);
-      cursor:pointer;
-      transition: transform .15s ease, filter .15s ease;
-    }
-    
-    body.light-theme .t-btn {
-      background: rgba(255,255,255,.9);
-      border-color: rgba(203,213,225,.5);
-    }
-    
-    .t-btn:hover{ transform: translateY(-1px); filter: brightness(1.05); }
-    .t-quote{
-      font-size: .95rem;
-      line-height: 1.6;
-      color: var(--text-main);
-      letter-spacing: -0.01em;
-    }
-    .t-foot{
-      display:flex; align-items:center; gap:.8rem;
-      margin-top: 1rem;
-      color: var(--text-soft);
-      font-size: .85rem;
-    }
-    .t-avatar{
-      width: 40px; height: 40px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #4c1d95, #a855f7);
-      display:flex; align-items:center; justify-content:center;
-      color:#fff; font-weight:800;
-    }
-    
-    body.light-theme .t-avatar {
-      background: linear-gradient(135deg, #7c3aed, #a855f7);
-    }
-    
-    .t-name{ color: var(--text-main); font-weight: 800; }
-
-    /* ===== FAQ (NOVO) - CORRIGIDO BUG DO TÍTULO ===== */
-    .faq{
-      display:grid;
-      gap: .8rem;
-      margin-top: 1rem;
-    }
-    
-    .qa{
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      box-shadow: var(--shadow-soft);
-      overflow:hidden;
-      transition: box-shadow 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
-    }
-    
-    body.light-theme .qa {
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
-    }
-    
-    .qa.open {
-      box-shadow: 0 25px 70px rgba(0,0,0,.65);
-      border-color: rgba(139,92,246,.3);
-    }
-    
-    body.light-theme .qa.open {
-      box-shadow: 0 25px 70px rgba(2,6,23,.15);
-      border-color: rgba(124,58,237,.3);
-    }
-    
-    .qa button{
-      width:100%;
-      text-align:left;
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      cursor:pointer;
-      padding: 1rem 1rem;
-      display:flex; align-items:center; justify-content:space-between; gap: .8rem;
-      font-weight: 800;
-      font-size: .92rem;
-      white-space: normal;
-      word-wrap: break-word;
-    }
-    
-    /* CORREÇÃO DO BUG: título NÃO deve sumir */
-    .qa button span:first-child {
-      flex: 1;
-      text-align: left;
-      display: block; /* Garante que o texto permaneça visível */
-      opacity: 1 !important; /* Força a opacidade */
-      visibility: visible !important; /* Força a visibilidade */
-    }
-    
-    .qa button span:last-child {
-      color: var(--text-soft);
-      font-weight: 900;
-      font-size: 1.05rem;
-      transform: rotate(0deg);
-      transition: transform .18s var(--ease-out);
-      flex-shrink: 0; /* Não encolhe */
-    }
-    
-    .qa .a{
-      max-height: 0;
-      overflow:hidden;
-      transition: max-height .25s var(--ease-out);
-      border-top: 1px solid rgba(148,163,184,.10);
-    }
-    
-    .qa .a p{
-      padding: .9rem 1rem 1rem;
-      color: var(--text-soft);
-      line-height: 1.55;
-      font-size: .9rem;
-      margin: 0;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-    
-    .qa.open button span:last-child{ transform: rotate(45deg); }
-    .qa.open .a{ max-height: 220px; }
-
-    /* ===== SOBRE ===== (CARD REMOVIDO) */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .about-text {
-      font-size: 0.95rem;
-      color: var(--text-soft);
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      max-width: 100%;
-    }
-
-    .about-highlight {
-      padding: 1rem 1.1rem;
-      border-radius: 18px;
-      background: rgba(17, 24, 39, 0.8);
-      border: 1px dashed rgba(148, 163, 184, 0.8);
-      font-size: 0.88rem;
-      color: #e5e7eb;
-    }
-
-    body.light-theme .about-highlight {
-      background: rgba(124, 58, 237, 0.08);
-      border-color: rgba(124, 58, 237, 0.25);
-      color: #1e293b;
-    }
-
-    .about-list {
-      display: grid;
-      gap: 0.6rem;
-      font-size: 0.9rem;
-    }
-
-    .about-list li {
-      list-style: none;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.45rem;
-    }
-
-    /* ===== CONTATO — PREMIUM GLASS CARD ===== */
-    .contact-glass-wrapper{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-top: 1.6rem;
-      align-items: start;
-    }
-
-    .contact-glass{
-      position: relative;
-      border-radius: 26px;
-      padding: 1.35rem;
-      background: linear-gradient(180deg, var(--glass-bg), rgba(2,6,23,.22));
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      overflow: hidden;
-      transition: transform .18s ease, box-shadow .18s ease;
-    }
-    
-    body.light-theme .contact-glass {
-      box-shadow: 0 22px 60px rgba(2,6,23,.04);
-      background: linear-gradient(180deg, var(--glass-bg), rgba(255,255,255,0.9));
-    }
-
-    .contact-glass::before{
-      content:"";
-      position:absolute;
-      inset:-1px;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(135deg, var(--chrome-1), var(--chrome-2), var(--chrome-3));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: .55;
-      pointer-events:none;
-    }
-    
-    body.light-theme .contact-glass::before {
-      opacity: .25;
-    }
-
-    .contact-glass::after{
-      content:"";
-      position:absolute;
-      inset:-40%;
-      background:
-        radial-gradient(circle at 20% 10%, rgba(139,92,246,.22), transparent 55%),
-        radial-gradient(circle at 80% 90%, rgba(236,72,153,.16), transparent 60%);
-      opacity: .75;
-      pointer-events:none;
-      transform: translateZ(0);
-    }
-    
-    body.light-theme .contact-glass::after {
-      background:
-        radial-gradient(circle at 20% 10%, rgba(124,58,237,.10), transparent 55%),
-        radial-gradient(circle at 80% 90%, rgba(219,39,119,.08), transparent 60%);
-      opacity: .4;
-    }
-
-    .contact-glass:hover{
-      transform: translateY(-3px);
-      box-shadow: 0 40px 90px rgba(0,0,0,.52);
-    }
-    
-    body.light-theme .contact-glass:hover{
-      box-shadow: 0 30px 70px rgba(2,6,23,.10);
-    }
-
-    .contact-glass > *{ position: relative; z-index: 1; }
-
-    .contact-stack{ display: grid; gap: .85rem; }
-
-    .info-item{
-      display:flex;
-      align-items:flex-start;
-      gap: .9rem;
-      padding: 1rem 1rem;
-      border-radius: 18px;
-      background: linear-gradient(180deg, var(--glass-inner), rgba(2,6,23,.12));
-      border: 1px solid var(--line);
-    }
-    
-    body.light-theme .info-item {
-      background: linear-gradient(180deg, var(--glass-inner), rgba(255,255,255,0.7));
-      border-color: rgba(203,213,225,.4);
-    }
-
-    .info-icon{
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background: rgba(139,92,246,.12);
-      border: 1px solid rgba(139,92,246,.22);
-      box-shadow: 0 12px 28px rgba(2,6,23,.35);
-      flex: 0 0 auto;
-    }
-    
-    body.light-theme .info-icon{
-      background: rgba(124,58,237,.08);
-      border-color: rgba(124,58,237,.15);
-      box-shadow: 0 10px 22px rgba(2,6,23,.08);
-    }
-
-    .info-icon svg{
-      width: 20px;
-      height: 20px;
-      fill: none;
-      stroke: var(--primary);
-      stroke-width: 1.8;
-    }
-
-    .info-meta h4{
-      font-size: .92rem;
-      letter-spacing: .02em;
-      color: var(--text-main);
-      margin-bottom: .18rem;
-      font-weight: 800;
-    }
-    
-    .info-meta p{
-      font-size: .9rem;
-      color: var(--text-soft);
-      line-height: 1.35;
-    }
-
-    .divider{
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(148,163,184,.22), transparent);
-      margin: .2rem 0 .1rem;
-    }
-
-    .social-row{
-      display:flex;
-      gap:.6rem;
-      flex-wrap:wrap;
-      margin-top:.6rem;
-    }
-
-    .btn-premium{
-      position: relative;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:.45rem;
-      border-radius: 999px;
-      padding: .62rem 1.05rem;
-      font-weight: 750;
-      font-size: .86rem;
-      border: 1px solid rgba(255,255,255,.18);
-      background: rgba(255,255,255,.08);
-      color: #fff;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
-      will-change: transform;
-    }
-
-    body.light-theme .btn-premium{
-      color: #1e293b;
-      background: rgba(15,23,42,.04);
-      border-color: rgba(15,23,42,.10);
-    }
-
-    .btn-premium::before{
-      content:"";
-      position:absolute;
-      inset:-40% -30%;
-      background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,.35), transparent 65%);
-      transform: translateX(-30%) rotate(10deg);
-      opacity: .0;
-      transition: opacity .18s ease;
-    }
-    
-    .btn-premium:hover{
-      transform: translateY(-1px);
-      filter: brightness(1.04);
-    }
-    
-    .btn-premium:hover::before{
-      opacity: .85;
-      animation: shineMove 1.05s ease forwards;
-    }
-    
-    @keyframes shineMove{
-      from{ transform: translateX(-55%) rotate(10deg); }
-      to  { transform: translateX(55%) rotate(10deg); }
-    }
-
-    .btn-whats{
-      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(16,185,129,.85));
-      border-color: rgba(34,197,94,.45);
-      box-shadow: 0 16px 40px rgba(34,197,94,.20);
-      color:#071a10;
-    }
-    
-    body.light-theme .btn-whats {
-      box-shadow: 0 16px 40px rgba(34,197,94,.15);
-    }
-
-    .btn-ig{
-      background: linear-gradient(135deg, rgba(245,133,41,.95), rgba(221,42,123,.92), rgba(129,52,175,.88));
-      border-color: rgba(221,42,123,.35);
-      box-shadow: 0 18px 44px rgba(221,42,123,.22);
-      color:#12030b;
-    }
-    
-    body.light-theme .btn-ig {
-      box-shadow: 0 18px 44px rgba(221,42,123,.15);
-    }
-
-   /* FORM */
-.contact-form { 
-  display: grid; 
-  gap: 0.9rem; 
-  font-size: 0.88rem; 
-}
-.form-row { 
-  display: grid; 
-  grid-template-columns: repeat(2, minmax(0, 1fr)); 
-  gap: 0.7rem; 
-}
-
-label { 
-  display: block; 
-  margin-bottom: 0.25rem; 
-  font-size: 0.8rem; 
-  color: var(--text-soft); 
-}
-
-input, textarea {
-  width: 100%;
-  border-radius: 14px;
-  border: 1px solid rgba(55, 65, 81, 0.9);
-  padding: 0.75rem 0.75rem;
-  font-family: inherit;
-  font-size: 0.9rem;
-  outline: none;
-  background: #020617;
-  color: var(--text-main);
-  transition: border 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-}
-
-body.light-theme input,
-body.light-theme textarea {
-  background: #f9fafb;
-  border-color: rgba(203, 213, 225, 0.9);
-  color: #1e293b;
-}
-
-input:focus, textarea:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.16);
-}
-
-body.light-theme input:focus,
-body.light-theme textarea:focus {
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.16);
-}
-
-textarea { min-height: 130px; resize: vertical; }
-
-.btn-neon{
-  position: relative;
-  border: 2px solid #9b5eff;
-  padding: 1rem 2.5rem;
-  background: #7c3aed;
-  color: white;
-  font-weight: 800;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: 0.3s ease;
-  overflow: visible;
-  box-shadow: 0 0 18px rgba(155, 94, 255, 0.6);
-  /* CENTRALIZAÇÃO ADICIONADA */
-  margin: 0 auto;
-  display: block;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-body.light-theme .btn-neon {
-  box-shadow: 0 0 18px rgba(124, 58, 237, 0.4);
-  border-color: rgba(124, 58, 237, 0.5);
-}
-
-.btn-neon:hover{
-  background: #8b5cf6;
-  transform: translateY(-2px);
-  box-shadow: 0 0 25px rgba(155, 94, 255, 0.9);
-}
-
-body.light-theme .btn-neon:hover {
-  box-shadow: 0 0 25px rgba(124, 58, 237, 0.6);
-}
-
-.btn-neon:disabled{
-  opacity: .75;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.btn-neon::before,
-.btn-neon::after{
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: inherit;
-  border: 2px solid rgba(155, 94, 255, 0.9);
-  animation: neonPulse 2s infinite ease-out;
-  opacity: 0;
-}
-
-.btn-neon::after { animation-delay: 1s; }
-
-@keyframes neonPulse{
-  0% { transform: scale(1); opacity: 0.9; }
-  100% { transform: scale(1.45); opacity: 0; }
-}
-
-.mini-info { 
-  margin-top: 0.7rem; 
-  font-size: 0.75rem; 
-  color: var(--text-soft); 
-  text-align: center; /* ADICIONADO: centralizar texto também */
-}
-
-    /* ===== FOOTER ===== */
-    footer {
-      padding: 1.6rem 0 2rem;
-      font-size: 0.78rem;
-      color: var(--text-soft);
-      background: var(--bg-main);
-      border-top: 1px solid var(--border-soft);
-      transition: all 0.3s ease;
-    }
-    
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.7rem;
-      flex-wrap: wrap;
-    }
-    
-    .footer-brand { font-weight: 800; color: var(--text-main); letter-spacing: .06em; }
-    .footer-links { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .footer-links a { color: var(--text-soft); }
-    .footer-links a:hover { color: var(--text-main); }
-
-    /* ===== FLOATING CTA (WhatsApp) + Top ===== */
-    .float-actions{
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      display: grid;
-      gap: 10px;
-      z-index: 70;
-    }
-    
-    .fab{
-      width: 52px;
-      height: 52px;
-      border-radius: 18px;
-      border: 1px solid rgba(148,163,184,.20);
-      background: rgba(255,255,255,.06);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 18px 50px rgba(0,0,0,.45);
-      cursor: pointer;
-      display:flex; align-items:center; justify-content:center;
-      transition: transform .15s ease, filter .15s ease, opacity .15s ease;
-      color: var(--text-main);
-    }
-    
-    body.light-theme .fab {
-      background: rgba(255,255,255,.85);
-      border-color: rgba(203,213,225,.6);
-      box-shadow: 0 18px 50px rgba(0,0,0,.15);
-    }
-    
-    .fab:hover{ transform: translateY(-2px); filter: brightness(1.05); }
-    .fab.whats{ background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(16,185,129,.85)); color:#071a10; }
-    
-    body.light-theme .fab.whats {
-      box-shadow: 0 18px 50px rgba(34,197,94,.25);
-    }
-    
-    .fab.top{ opacity: 0; pointer-events: none; }
-    .fab.top.show{ opacity: 1; pointer-events: auto; }
-
-    /* ===== RESPONSIVIDADE MELHORADA ===== */
-    
-    /* Para Tablets Médios (768px - 1024px) */
-    @media (max-width: 1024px) {
-      .container {
-        padding: 0 1.25rem;
-      }
-      
-      .hero {
-        max-width: 100%;
-      }
-      
-      .services-grid,
-      .projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      
-      .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      
-      .process-grid {
-        grid-template-columns: 1fr;
-        max-width: 600px;
-        margin: 0 auto;
-      }
-    }
-
-    /* Para Tablets Pequenos (576px - 768px) */
-    @media (max-width: 768px) {
-      .header-inner {
-        padding: 0.85rem 0;
-      }
-      
-      .nav-desktop {
-        display: none;
-      }
-      
-      .nav-mobile-toggle {
-        display: flex;
-      }
-      
-      .nav-mobile {
-        display: none;
-      }
-      
-      .nav-mobile.open {
-        display: flex;
-      }
-      
-      .hero {
-        padding-top: 3.2rem;
-        padding-bottom: 2.5rem;
-      }
-      
-      .hero-title {
-        font-size: 2rem;
-      }
-      
-      .hero-subtitle {
-        font-size: 0.95rem;
-      }
-      
-      .section-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-      }
-      
-      .section-note {
-        max-width: 100%;
-      }
-      
-      .contact-glass-wrapper {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-      
-      .form-row {
-        grid-template-columns: 1fr;
-        gap: 0.9rem;
-      }
-      
-      .float-actions {
-        right: 12px;
-        bottom: 12px;
-      }
-      
-      .fab {
-        width: 48px;
-        height: 48px;
-        border-radius: 16px;
-      }
-    }
-
-    /* Para Celulares Grandes (480px - 576px) */
-    @media (max-width: 576px) {
-      .container {
-        padding: 0 1rem;
-      }
-      
-      .hero-title {
-        font-size: 1.8rem;
-      }
-      
-      .hero-title span.highlight {
-        white-space: normal;
-        display: inline-block;
-      }
-      
-      .hero-cta-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.8rem;
-      }
-      
-      .btn-primary,
-      .btn-outline {
-        width: 100%;
-        justify-content: center;
-      }
-      
-      .hero-meta {
-        flex-direction: column;
-        gap: 1rem;
-      }
-      
-      .services-grid,
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .service-card,
-      .project-card,
-      .step {
-        padding: 1.2rem 1rem;
-      }
-      
-      .testimonial {
-        padding: 1rem;
-      }
-      
-      .t-quote {
-        font-size: 0.9rem;
-      }
-      
-      .qa button {
-        padding: 0.9rem 0.9rem;
-        font-size: 0.88rem;
-      }
-      
-      .qa .a p {
-        padding: 0.7rem 0.9rem 0.9rem;
-        font-size: 0.85rem;
-      }
-      
-      .info-item {
-        padding: 0.9rem 0.9rem;
-      }
-      
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.8rem;
-      }
-    }
-
-    /* Para Celulares Pequenos (até 480px) */
-    @media (max-width: 480px) {
-      .hero-title {
-        font-size: 1.65rem;
-      }
-      
-      .hero-subtitle {
-        font-size: 0.9rem;
-      }
-      
-      .section-title {
-        font-size: 1.3rem;
-      }
-      
-      .section-sub {
-        font-size: 0.88rem;
-      }
-      
-      .contact-glass {
-        padding: 1.2rem;
-        border-radius: 20px;
-      }
-      
-      .btn-neon {
-        width: 100%;
-        justify-content: center;
-      }
-      
-      .float-actions {
-        right: 8px;
-        bottom: 8px;
-      }
-      
-      .fab {
-        width: 44px;
-        height: 44px;
-        border-radius: 14px;
-      }
-    }
-
-    /* Para Notebooks (1024px - 1280px) */
-    @media (min-width: 1024px) and (max-width: 1280px) {
-      .container {
-        max-width: 960px;
-      }
-      
-      .hero {
-        max-width: 800px;
-      }
-    }
-
-    /* Para PCs Grandes (acima de 1440px) */
-    @media (min-width: 1440px) {
-      .container {
-        max-width: 1280px;
-      }
-      
-      .hero {
-        max-width: 900px;
-      }
-      
-      .services-grid,
-      .projects-grid {
-        gap: 1.8rem;
-      }
-    }
-
-    /* Para Telas Muito Pequenas (menos de 360px) */
-    @media (max-width: 360px) {
-      .container {
-        padding: 0 0.8rem;
-      }
-      
-      .hero-title {
-        font-size: 1.5rem;
-      }
-      
-      .hero-subtitle {
-        font-size: 0.85rem;
-      }
-      
-      .btn-primary,
-      .btn-outline {
-        padding: 0.75rem 1rem;
-        font-size: 0.85rem;
-      }
-      
-      .service-card,
-      .project-card {
-        padding: 1rem 0.9rem;
-      }
-      
-      .section-title {
-        font-size: 1.2rem;
-      }
-      
-      .contact-glass {
-        padding: 1rem;
-      }
-      
-      /* Otimizações de performance para dispositivos móveis */
-      .bg-blobs {
-        opacity: 0.3;
-        filter: blur(30px);
-      }
-      
-      body.light-theme .bg-blobs {
-        opacity: 0.15;
-      }
-      
-      /* Reduz animações em dispositivos móveis para performance */
-      @media (prefers-reduced-motion: no-preference) {
-        .reveal {
-          transition-duration: 0.4s;
-        }
-        
-        .btn-primary:hover,
-        .btn-outline:hover,
-        .service-card:hover,
-        .project-card:hover {
-          transform: translateY(-2px);
-        }
-      }
-      
-      /* Desativa algumas animações em dispositivos móveis antigos */
-      @media (max-width: 480px) {
-        .blob {
-          animation: none;
-        }
-        
-        .btn-neon::before,
-        .btn-neon::after {
-          animation: none;
-        }
-      }
-    }
-  </style>
 </head>
-
 <body>
-  <!-- BG visual premium -->
-  <div class="bg-blobs" aria-hidden="true">
-    <div class="blob b1" style="left: -4%; top: -6%;"></div>
-    <div class="blob b2"></div>
-    <div class="blob b3"></div>
-  </div>
-
-  <!-- Progress bar -->
-  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
-
-  <div class="page" id="topo">
-
-    <!-- ===== HEADER ===== -->
-    <header>
-      <div class="container">
-        <div class="header-inner">
-          <div class="logo">
-            <img src="img/logo-wdl-png.png" alt="WDL Web Developer" class="logo-image" />
-            <div>
-              <div class="logo-text-main">Estudio Digital</div>
-              <div class="logo-text-sub">WEB DEVELOPER</div>
-            </div>
+<!-- BG visual premium -->
+<div aria-hidden="true" class="bg-blobs">
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+</div>
+<!-- Progress bar -->
+<div aria-hidden="true" class="progress"><i id="progressBar"></i></div>
+<div class="page" id="topo">
+<!-- ===== HEADER ===== -->
+<header>
+<div class="container">
+<div class="header-inner">
+<div class="logo">
+<img alt="WDL Web Developer" class="logo-image" src="img/logo-wdl-png.png"/>
+<div>
+<div class="logo-text-main">Estúdio Digital</div>
+<div class="logo-text-sub">Soluções premium</div>
+</div>
+</div>
+<div class="nav-desktop">
+<nav><a href="#servicos">Serviços</a><a href="#processo">Como funciona</a><a href="#projetos">Modelos</a><a href="#faq">FAQ</a><a href="#contato">Contato</a></nav>
+<button aria-label="Alternar tema" class="theme-toggle" id="themeToggle" type="button">
+<span class="icon" id="themeIcon">🌙</span>
+<span id="themeLabel">Dark</span>
+</button>
+<button class="btn-header-cta" data-scroll="#contato" type="button">
+<span class="icon">⚡</span>
+<span>Solicitar orçamento</span>
+</button>
+</div>
+<!-- Menu mobile -->
+<button aria-label="Abrir menu" class="nav-mobile-toggle" id="navToggle" type="button">
+<span></span>
+</button>
+</div>
+<div class="nav-mobile" id="navMobile"><a href="#servicos">Serviços</a><a href="#processo">Como funciona</a><a href="#projetos">Modelos</a><a href="#faq">FAQ</a><a href="#contato">Contato</a><button aria-label="Alternar tema" class="theme-toggle" id="themeToggleMobile" type="button">
+<span class="icon" id="themeIconMobile">🌙</span>
+<span id="themeLabelMobile">Dark</span>
+</button></div>
+</div>
+</header>
+<!-- ===== HERO ===== -->
+<main>
+<section class="hero">
+<div class="container">
+<div class="hero-grid">
+<div class="hero-left reveal">
+<h1 class="hero-title">
+          Soluções digitais premium para o seu negócio <span class="highlight">captar mais clientes</span>.
+        </h1>
+<p class="hero-subtitle">
+          A <strong>WDL</strong> desenvolve <strong>sites profissionais, cardápios digitais e apps de agendamento</strong>
+          com visual sofisticado, navegação intuitiva e botões estratégicos para transformar visitantes em contatos pelo WhatsApp.
+        </p>
+<div class="hero-cta-row">
+<button class="btn-primary" data-scroll="#servicos" type="button">
+<span>🚀</span>
+<span>Conhecer serviços</span>
+</button>
+<button class="btn-outline" data-whatsapp="" type="button">
+<span>💬</span>
+<span>Solicitar orçamento</span>
+</button>
+</div>
+<div class="hero-meta">
+<div class="hero-meta-item">
+<strong>Visual premium</strong>
+            Design moderno para transmitir confiança e valorizar sua marca.
           </div>
-
-          <div class="nav-desktop">
-            <nav>
-              <a href="#servicos">Serviços</a>
-              <a href="#projetos">Projetos</a>
-              <a href="#faq">FAQ</a>
-              <a href="#contato">Contato</a>
-            </nav>
-
-            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema">
-              <span class="icon" id="themeIcon">🌙</span>
-              <span id="themeLabel">Dark</span>
-            </button>
-
-            <button class="btn-header-cta" type="button" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">
-              <span class="icon">⚡</span>
-              <span>Começar um projeto</span>
-            </button>
+<div class="hero-meta-item">
+<strong>Captação simples</strong>
+            WhatsApp, formulário, link na bio e QR Code para facilitar o contato.
           </div>
-
-          <!-- Menu mobile -->
-          <button class="nav-mobile-toggle" id="navToggle" aria-label="Abrir menu" type="button">
-            <span></span>
-          </button>
-        </div>
-
-        <div class="nav-mobile" id="navMobile">
-          <a href="#servicos">Serviços</a>
-          <a href="#projetos">Projetos</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contato">Contato</a>
-          <button class="theme-toggle" id="themeToggleMobile" type="button" aria-label="Alternar tema">
-            <span class="icon" id="themeIconMobile">🌙</span>
-            <span id="themeLabelMobile">Dark</span>
-          </button>
-        </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ===== RESULTADOS (NOVO) ===== -->
+<section id="resultados">
+<div class="container">
+<div class="section-header">
+<div class="section-title-block">
+<div class="section-tag">Captação</div>
+<h2 class="section-title">Seu cliente precisa entender, confiar e chamar você com facilidade</h2>
+<p class="section-sub">
+          Cada projeto é planejado para apresentar sua empresa de forma clara, destacar seus serviços e direcionar o visitante para uma ação simples: chamar no WhatsApp, enviar um formulário ou realizar um agendamento.
+        </p>
+</div>
+</div>
+<div class="stats-grid stagger reveal" id="stats">
+<div class="stat">
+<h3><span class="count" data-to="100">0</span>%</h3>
+<p>Layout responsivo, pensado primeiro para celulares e depois para tablet e computador.</p>
+<small>Mobile first</small>
+</div>
+<div class="stat">
+<h3><span class="count" data-to="1">0</span> clique</h3>
+<p>Botões diretos para WhatsApp, formulário ou solicitação de orçamento.</p>
+<small>Contato sem complicação</small>
+</div>
+<div class="stat">
+<h3><span class="count" data-to="3">0</span> soluções</h3>
+<p>Sites profissionais, cardápios digitais e apps de agendamento para diferentes tipos de negócio.</p>
+<small>Serviços objetivos</small>
+</div>
+<div class="stat">
+<h3><span class="count" data-to="48">0</span>h</h3>
+<p>Projetos simples podem ser iniciados rapidamente após o envio das informações principais.</p>
+<small>Agilidade na criação</small>
+</div>
+</div>
+</div>
+</section>
+<!-- ===== SERVIÇOS ===== -->
+<section id="servicos">
+<div class="container">
+<div class="section-header">
+<div class="section-title-block">
+<div class="section-tag">Serviços</div>
+<h2 class="section-title">Serviços criados para destacar sua empresa no digital</h2>
+<p class="section-sub">
+          Soluções com visual premium, navegação simples e foco em conversão para que seu cliente entenda o que você oferece e entre em contato com facilidade.
+        </p>
+</div>
+<div class="section-note">
+        O foco é unir <strong>design sofisticado</strong>, <strong>clareza nas informações</strong> e <strong>captação pelo WhatsApp</strong>.
       </div>
-    </header>
-
-    <!-- ===== HERO ===== -->
-    <main>
-      <section class="hero">
-        <div class="container">
-          <div class="hero-grid">
-            <div class="hero-left reveal">
-              <h1 class="hero-title">
-                Eu crio <span class="highlight">experiências digitais</span>
-                que geram resultado para o seu negócio.
-              </h1>
-
-              <p class="hero-subtitle">
-                Sou <strong>desenvolvedor front-end</strong> e ajudo marcas e negócios a se
-                destacarem com <strong>sites profissionais, landing pages, cardápios e convites
-                digitais, além de anúncios para eventos</strong>. Seu próximo projeto começa aqui.
-              </p>
-
-              <div class="hero-cta-row">
-                <button class="btn-primary" type="button" onclick="document.getElementById('projetos').scrollIntoView({behavior:'smooth'})">
-                  <span>💼</span>
-                  <span>Ver projetos e modelos</span>
-                </button>
-                <button class="btn-outline" type="button" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">
-                  <span>📨</span>
-                  <span>Falar sobre um projeto</span>
-                </button>
-              </div>
-
-              <div class="hero-meta">
-                <div class="hero-meta-item">
-                  <strong>Foco em performance</strong>
-                  Sites rápidos, responsivos e preparados para gerar conversão.
-                </div>
-                <div class="hero-meta-item">
-                  <strong>Experiências sob medida</strong>
-                  Cada projeto alinhado ao seu objetivo: vender, divulgar ou encantar.
-                </div>
-              </div>
-            </div>
-          </div>
+</div>
+<div class="services-grid featured-services stagger reveal">
+<article class="service-card featured">
+<div class="service-icon">💻</div>
+<h3 class="service-title">Sites profissionais</h3>
+<p class="service-desc">
+          Sites modernos e responsivos para empresas, marcas e profissionais que precisam transmitir confiança e apresentar seus serviços com clareza.
+        </p>
+<ul class="service-list">
+<li>Visual premium e personalizado</li>
+<li>Botões de WhatsApp e formulário</li>
+<li>Ideal para empresas e prestadores de serviço</li>
+</ul>
+<span class="service-pill">Presença digital profissional</span>
+<div class="service-actions">
+<button class="btn-service" data-service="Site profissional" data-whatsapp="" type="button">Quero um site profissional</button>
+</div>
+</article>
+<article class="service-card featured">
+<div class="service-icon">🍽️</div>
+<h3 class="service-title">Cardápios digitais</h3>
+<p class="service-desc">
+          Cardápios online elegantes e fáceis de acessar por link ou QR Code, ideais para restaurantes, lanchonetes, cafés, bares, docerias e eventos.
+        </p>
+<ul class="service-list">
+<li>Acesso por QR Code</li>
+<li>Categorias, preços e descrições</li>
+<li>Pedido direto pelo WhatsApp</li>
+</ul>
+<span class="service-pill">Praticidade para vender mais</span>
+<div class="service-actions">
+<button class="btn-service" data-service="Cardápio digital" data-whatsapp="" type="button">Quero um cardápio digital</button>
+</div>
+</article>
+<article class="service-card featured">
+<div class="service-icon">📅</div>
+<h3 class="service-title">App de agendamento</h3>
+<p class="service-desc">
+          Sistema simples e intuitivo para clientes escolherem serviços, datas e horários, facilitando a organização do atendimento.
+        </p>
+<ul class="service-list">
+<li>Lista de serviços disponíveis</li>
+<li>Escolha de data e horário</li>
+<li>Envio da solicitação por WhatsApp ou formulário</li>
+</ul>
+<span class="service-pill">Para negócios com horário marcado</span>
+<div class="service-actions">
+<button class="btn-service" data-service="App de agendamento" data-whatsapp="" type="button">Quero um app de agendamento</button>
+</div>
+</article>
+</div>
+</div>
+</section><section id="publico">
+<div class="container">
+<div class="section-header">
+<div class="section-title-block">
+<div class="section-tag">Para quem é</div>
+<h2 class="section-title">Ideal para negócios que querem parecer mais profissionais</h2>
+<p class="section-sub">
+          A WDL atende empresas e profissionais que desejam melhorar sua presença online, organizar informações e facilitar o contato com clientes.
+        </p>
+</div>
+</div>
+<div class="audience-grid stagger reveal">
+<article class="audience-card">
+<div class="audience-icon">💈</div>
+<h3>Barbearias e salões</h3>
+<p>Sites e apps de agendamento para organizar horários e facilitar o contato.</p>
+</article>
+<article class="audience-card">
+<div class="audience-icon">🍔</div>
+<h3>Restaurantes e lanchonetes</h3>
+<p>Cardápios digitais com QR Code, categorias e botão de pedido pelo WhatsApp.</p>
+</article>
+<article class="audience-card">
+<div class="audience-icon">✨</div>
+<h3>Clínicas e estética</h3>
+<p>Páginas profissionais com serviços, localização, diferenciais e agendamento.</p>
+</article>
+<article class="audience-card">
+<div class="audience-icon">🛠️</div>
+<h3>Prestadores de serviço</h3>
+<p>Sites objetivos para apresentar trabalhos, gerar confiança e receber orçamentos.</p>
+</article>
+</div>
+</div>
+</section>
+<!-- ===== PROCESSO (NOVO) ===== -->
+<section id="processo">
+<div class="container">
+<div class="section-header">
+<div class="section-title-block">
+<div class="section-tag">Como funciona</div>
+<h2 class="section-title">Um processo simples para tirar sua ideia do papel</h2>
+<p class="section-sub">
+          Do primeiro contato até a publicação, o projeto é conduzido com clareza, organização e foco no objetivo do seu negócio.
+        </p>
+</div>
+</div>
+<div class="process-grid stagger reveal">
+<div class="step">
+<div class="k">
+<div class="num">1</div>
+<h3>Entendimento do projeto</h3>
+</div>
+<p>Conversamos sobre seu negócio, seus serviços, seu público e o objetivo principal: vender, captar contatos, receber pedidos ou organizar agendamentos.</p>
+</div>
+<div class="step">
+<div class="k">
+<div class="num">2</div>
+<h3>Criação da experiência digital</h3>
+</div>
+<p>Desenvolvo o layout com visual premium, navegação intuitiva e botões estratégicos para facilitar a ação do cliente.</p>
+</div>
+<div class="step">
+<div class="k">
+<div class="num">3</div>
+<h3>Entrega e publicação</h3>
+</div>
+<p>Após os ajustes finais, você recebe o link pronto para divulgar no Instagram, WhatsApp, cartão, QR Code ou anúncios.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- ===== PROJETOS ===== -->
+<section id="projetos">
+<div class="container">
+<div class="section-header">
+<div class="section-title-block">
+<div class="section-tag">Modelos</div>
+<h2 class="section-title">Modelos que posso desenvolver para o seu negócio</h2>
+<p class="section-sub">
+          Estruturas adaptáveis ao seu segmento, com visual sofisticado e caminhos claros para o cliente entrar em contato.
+        </p>
+</div>
+</div>
+<div class="projects-grid preview-grid stagger reveal">
+<article class="project-card preview-card" data-preview-title="Site premium institucional" data-preview-url="https://luissantosz.github.io/edel-white-ciosp2026/" role="button" tabindex="0">
+<div class="project-thumb project-thumb-premium">
+<span class="project-label">Site premium</span>
+<div class="project-mockup">
+<span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+<strong>Institucional</strong>
+<small>Marca • Produtos • Contato</small>
+</div>
+</div>
+<div class="project-body">
+<h3 class="project-title">Site profissional premium</h3>
+<p class="project-desc">
+            Exemplo de site com apresentação sofisticada, seções comerciais, identidade visual forte e botões de contato para captação.
+          </p>
+<div class="project-tags">
+<span class="project-tag">Institucional</span>
+<span class="project-tag">Premium</span>
+<span class="project-tag">WhatsApp</span>
+</div>
+<div class="project-actions">
+<button class="project-preview-btn" type="button">Ver prévia</button>
+<a class="project-open-link" href="https://luissantosz.github.io/edel-white-ciosp2026/" target="_blank" rel="noopener">Abrir site</a>
+</div>
+</div>
+</article>
+<article class="project-card preview-card" data-preview-title="Cardápio digital" data-preview-url="https://luissantosz.github.io/caf-comamor/" role="button" tabindex="0">
+<div class="project-thumb project-thumb-menu">
+<span class="project-label">Cardápio digital</span>
+<div class="project-mockup">
+<span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+<strong>Cardápio</strong>
+<small>Produtos • Preços • QR Code</small>
+</div>
+</div>
+<div class="project-body">
+<h3 class="project-title">Cardápio com QR Code</h3>
+<p class="project-desc">
+            Exemplo ideal para cafés, lanchonetes, restaurantes e eventos que precisam exibir produtos de forma rápida e organizada.
+          </p>
+<div class="project-tags">
+<span class="project-tag">QR Code</span>
+<span class="project-tag">Categorias</span>
+<span class="project-tag">Mobile</span>
+</div>
+<div class="project-actions">
+<button class="project-preview-btn" type="button">Ver prévia</button>
+<a class="project-open-link" href="https://luissantosz.github.io/caf-comamor/" target="_blank" rel="noopener">Abrir site</a>
+</div>
+</div>
+</article>
+<article class="project-card preview-card" data-preview-title="Sistema de envio de comanda" data-preview-url="https://luissantosz.github.io/envio_de_comanda/" role="button" tabindex="0">
+<div class="project-thumb project-thumb-order">
+<span class="project-label">Comanda online</span>
+<div class="project-mockup">
+<span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+<strong>Comandas</strong>
+<small>Pedidos • Itens • Envio</small>
+</div>
+</div>
+<div class="project-body">
+<h3 class="project-title">Envio de comanda</h3>
+<p class="project-desc">
+            Modelo simples para registrar pedidos, organizar itens e facilitar o envio das informações para atendimento ou cozinha.
+          </p>
+<div class="project-tags">
+<span class="project-tag">Pedidos</span>
+<span class="project-tag">Operação</span>
+<span class="project-tag">Prático</span>
+</div>
+<div class="project-actions">
+<button class="project-preview-btn" type="button">Ver prévia</button>
+<a class="project-open-link" href="https://luissantosz.github.io/envio_de_comanda/" target="_blank" rel="noopener">Abrir site</a>
+</div>
+</div>
+</article>
+<article class="project-card preview-card" data-preview-title="Cardápio de venda para adega" data-preview-url="https://luissantosz.github.io/DrinkHouse/" role="button" tabindex="0">
+<div class="project-thumb project-thumb-store">
+<span class="project-label">Cardápio de venda</span>
+<div class="project-mockup">
+<span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+<strong>Adega</strong>
+<small>Vitrine • Produtos • Compra</small>
+</div>
+</div>
+<div class="project-body">
+<h3 class="project-title">Cardápio de venda para adega</h3>
+<p class="project-desc">
+            Exemplo de vitrine digital para apresentar produtos, organizar categorias e direcionar o cliente para pedido ou atendimento.
+          </p>
+<div class="project-tags">
+<span class="project-tag">Vitrine</span>
+<span class="project-tag">Catálogo</span>
+<span class="project-tag">WhatsApp</span>
+</div>
+<div class="project-actions">
+<button class="project-preview-btn" type="button">Ver prévia</button>
+<a class="project-open-link" href="https://luissantosz.github.io/DrinkHouse/" target="_blank" rel="noopener">Abrir site</a>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- ===== DEPOIMENTOS (NOVO) ===== -->
+<section id="beneficios">
+<div class="container">
+<div class="section-header">
+<div class="section-title-block">
+<div class="section-tag">Diferenciais</div>
+<h2 class="section-title">Seu negócio fácil de encontrar, entender e contratar</h2>
+<p class="section-sub">
+          Um cliente interessado não quer perder tempo procurando informações. A página precisa explicar, gerar confiança e conduzir para o contato.
+        </p>
+</div>
+</div>
+<div class="benefits-grid stagger reveal">
+<article class="benefit-card">
+<div class="benefit-icon">📌</div>
+<h3>Mais clareza</h3>
+<p>Informações organizadas para o cliente entender rapidamente o que você oferece.</p>
+</article>
+<article class="benefit-card">
+<div class="benefit-icon">🛡️</div>
+<h3>Mais confiança</h3>
+<p>Visual profissional que fortalece a imagem da sua marca e melhora a primeira impressão.</p>
+</article>
+<article class="benefit-card">
+<div class="benefit-icon">💬</div>
+<h3>Mais contatos</h3>
+<p>Botões estratégicos para WhatsApp, formulário ou agendamento online.</p>
+</article>
+<article class="benefit-card">
+<div class="benefit-icon">📱</div>
+<h3>Mais praticidade</h3>
+<p>Projetos pensados para funcionar bem no celular, onde a maioria dos clientes acessa.</p>
+</article>
+</div>
+</div>
+</section>
+<!-- ===== SOBRE (SIMPLIFICADO) ===== -->
+<section id="sobre">
+<div class="container">
+<div class="section-header">
+<div class="section-title-block">
+<div class="section-tag">Sobre</div>
+<h2 class="section-title">A WDL cria presença digital com aparência premium e foco em resultado</h2>
+<p class="section-sub">
+          Mais do que criar páginas bonitas, a proposta é construir uma experiência clara, funcional e preparada para gerar contatos.
+        </p>
+</div>
+</div>
+<div class="about-grid">
+<div class="about-text reveal">
+<p>
+          A <strong>WDL</strong> nasceu com o objetivo de ajudar pequenos negócios, empresas e profissionais a terem uma presença digital mais bonita, clara e eficiente.
+        </p>
+<p>
+          Meu nome é <strong>Luis Henrique Santos de Queiroz</strong>, sou desenvolvedor web e crio soluções digitais com foco em design, organização visual e experiência do usuário.
+        </p>
+<p>
+          Cada projeto é pensado para transmitir confiança, facilitar o contato com o cliente e valorizar a identidade do negócio. Seja um site profissional, um cardápio digital ou um app de agendamento, a proposta é entregar algo moderno, intuitivo e preparado para gerar resultado.
+        </p>
+<div class="about-highlight">
+          Posicionamento: sites, cardápios digitais e apps de agendamento com visual premium, navegação intuitiva e foco em captação de clientes.
         </div>
-      </section>
-
-      <!-- ===== RESULTADOS (NOVO) ===== -->
-      <section id="resultados">
-        <div class="container">
-          <div class="section-header">
-            <div class="section-title-block">
-              <div class="section-tag">Resultados</div>
-              <h2 class="section-title">Primeira impressão que passa confiança</h2>
-              <p class="section-sub">
-                Um site bem construído aumenta credibilidade, melhora a experiência e facilita a conversão.
-                Aqui você já vê a estrutura pronta para prova social.
-              </p>
-            </div>
-          </div>
-
-          <div class="stats-grid stagger reveal" id="stats">
-            <div class="stat">
-              <h3><span class="count" data-to="95">0</span>%</h3>
-              <p>Projeto adaptado ao cliente, alinhamento de conteúdo, combinação de cores e design responsivo.</p>
-              <small>Baseado em boas práticas de UI/UX</small>
-            </div>
-            <div class="stat">
-              <h3><span class="count" data-to="3">0</span>s</h3>
-              <p>Meta de carregamento percebido com estrutura leve e responsiva.</p>
-              <small>Otimização + boas práticas</small>
-            </div>
-            <div class="stat">
-              <h3><span class="count" data-to="100">0</span>%</h3>
-              <p>Responsivo (mobile, tablet, desktop) com CTA sempre visível.</p>
-              <small>Conversão em primeiro lugar</small>
-            </div>
-            <div class="stat">
-              <h3><span class="count" data-to="24">0</span>h</h3>
-              <p>Tempo médio para responder e iniciar o alinhamento do projeto.</p>
-              <small>Comunicação próxima</small>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== SERVIÇOS ===== -->
-      <section id="servicos">
-        <div class="container">
-          <div class="section-header">
-            <div class="section-title-block">
-              <div class="section-tag">Serviços</div>
-              <h2 class="section-title">O que eu posso criar para o seu negócio</h2>
-              <p class="section-sub">
-                Projetos digitais pensados para gerar presença, credibilidade e resultado.
-                Do site completo ao anúncio do próximo evento.
-              </p>
-            </div>
-            <div class="section-note">
-              Tudo é desenvolvido com foco em <strong>responsividade</strong> e
-              <strong>experiência do usuário</strong>, adaptando ao seu público e objetivo.
-            </div>
-          </div>
-
-          <div class="services-grid stagger reveal">
-            <article class="service-card">
-              <div class="service-icon">💻</div>
-              <h3 class="service-title">Sites profissionais (front-end)</h3>
-              <p class="service-desc">
-                Criação de sites modernos para apresentar sua marca, serviços, portfólio ou empresa
-                com design sofisticado e navegação intuitiva.
-              </p>
-              <span class="service-pill">Ideal para empresas e profissionais</span>
-            </article>
-
-            <article class="service-card">
-              <div class="service-icon">🎯</div>
-              <h3 class="service-title">Landing pages de conversão</h3>
-              <p class="service-desc">
-                Páginas focadas em um objetivo: vender, captar leads, lançar um produto
-                ou divulgar uma campanha específica.
-              </p>
-              <span class="service-pill">Perfeito para campanhas</span>
-            </article>
-
-            <article class="service-card">
-              <div class="service-icon">🍽️</div>
-              <h3 class="service-title">Cardápios digitais</h3>
-              <p class="service-desc">
-                Cardápios online elegantes, organizados e fáceis de atualizar,
-                acessíveis por link ou QR Code em qualquer dispositivo.
-              </p>
-              <span class="service-pill">Restaurantes, cafés & bares</span>
-            </article>
-
-            <article class="service-card">
-              <div class="service-icon">🎉</div>
-              <h3 class="service-title">Convites & anúncios de eventos</h3>
-              <p class="service-desc">
-                Convites digitais, páginas de evento e artes para anúncios em redes sociais,
-                com foco em impacto visual e clareza das informações.
-              </p>
-              <span class="service-pill">Eventos, casamentos & festas</span>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== PROCESSO (NOVO) ===== -->
-      <section id="processo">
-        <div class="container">
-          <div class="section-header">
-            <div class="section-title-block">
-              <div class="section-tag">Processo</div>
-              <h2 class="section-title">Um método simples, claro e profissional</h2>
-              <p class="section-sub">
-                Do jeito que você imaginar.
-              </p>
-            </div>
-          </div>
-
-          <div class="process-grid stagger reveal">
-            <div class="step">
-              <div class="k">
-                <div class="num">1</div>
-                <h3>Briefing & objetivo</h3>
-              </div>
-              <p>Entendo seu público, o que você quer gerar (venda, contato, autoridade) e o estilo ideal.</p>
-            </div>
-            <div class="step">
-              <div class="k">
-                <div class="num">2</div>
-                <h3>Layout & experiência</h3>
-              </div>
-              <p>Crio uma interface sofisticada, com hierarquia visual e CTA bem posicionado para converter.</p>
-            </div>
-            <div class="step">
-              <div class="k">
-                <div class="num">3</div>
-                <h3>Entrega & ajustes</h3>
-              </div>
-              <p>Publicação, revisão final e ajustes para deixar tudo redondo no celular e no desktop.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== PROJETOS ===== -->
-      <section id="projetos">
-        <div class="container">
-          <div class="section-header">
-            <div class="section-title-block">
-              <div class="section-tag">Portfólio & modelos</div>
-              <h2 class="section-title">Alguns formatos que posso entregar</h2>
-              <p class="section-sub">
-                Aqui você vê exemplos de estrutura e tipo de projeto que eu desenvolvo.
-                Podemos adaptar o layout, as cores e o conteúdo para a realidade do seu negócio.
-              </p>
-            </div>
-          </div>
-
-          <div class="projects-grid stagger reveal">
-            <article class="project-card">
-              <div class="project-thumb">
-                <span class="project-label">Site institucional</span>
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">Site completo para empresas</h3>
-                <p class="project-desc">
-                  Estrutura com home, sobre, serviços, portfólio e contato. Ideal para quem precisa
-                  de uma presença digital sólida e profissional.
-                </p>
-                <div class="project-meta">
-                  <div class="project-tags">
-                    <span class="project-tag">Responsivo</span>
-                    <span class="project-tag">SEO básico</span>
-                  </div>
-                  <span>Disponível sob consulta</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <div class="project-thumb">
-                <span class="project-label">Landing page</span>
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">Página única para campanhas</h3>
-                <p class="project-desc">
-                  Layout focado em um objetivo: capturar leads, vender um produto ou divulgar
-                  uma ação específica com CTA bem claro.
-                </p>
-                <div class="project-meta">
-                  <div class="project-tags">
-                    <span class="project-tag">Alta conversão</span>
-                    <span class="project-tag">Copy focada</span>
-                  </div>
-                  <span>Perfeito para tráfego pago</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <div class="project-thumb">
-                <span class="project-label">Cardápio & convites</span>
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">Experiências digitais rápidas</h3>
-                <p class="project-desc">
-                  Cardápios, convites digitais e anúncios para redes sociais, sempre com visual moderno
-                  e foco na clareza das informações.
-                </p>
-                <div class="project-meta">
-                  <div class="project-tags">
-                    <span class="project-tag">QR Code</span>
-                    <span class="project-tag">Compartilhável</span>
-                  </div>
-                  <span>Ótimo para eventos</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== DEPOIMENTOS (NOVO) ===== -->
-      <section id="depoimentos">
-        <div class="container">
-          <div class="section-header">
-            <div class="section-title-block">
-              <div class="section-tag">Depoimentos</div>
-              <h2 class="section-title">Será que vale a pena?</h2>
-            </div>
-
-          </div>
-
-          <div class="testimonial reveal" id="testimonial">
-            <div class="t-top">
-              <div class="t-chip">⭐ Depoimento <span id="tIndex">1</span>/<span id="tTotal">3</span></div>
-              <div class="t-nav">
-                <button class="t-btn" type="button" id="tPrev" aria-label="Anterior">←</button>
-                <button class="t-btn" type="button" id="tNext" aria-label="Próximo">→</button>
-              </div>
-            </div>
-
-            <div class="t-quote" id="tQuote"></div>
-
-            <div class="t-foot">
-              <div class="t-avatar" id="tAvatar">A</div>
-              <div>
-                <div class="t-name" id="tName"></div>
-                <div id="tRole"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== SOBRE (SIMPLIFICADO) ===== -->
-      <section id="sobre">
-        <div class="container">
-          <div class="section-header">
-            <div class="section-title-block">
-              <div class="section-tag">Sobre</div>
-              <h2 class="section-title">Um desenvolvedor focado em criar a sua melhor versão online</h2>
-              <p class="section-sub">
-                Mais do que códigos, eu enxergo cada projeto como uma oportunidade de contar uma história:
-                a história da sua marca dando um próximo passo no digital.
-              </p>
-            </div>
-          </div>
-          
-          <div class="about-grid">
-            <div class="about-text reveal">
-              <p>
-                Meu nome é <strong>Luis Henrique Santos de Queiroz</strong> e estou construindo uma trajetória como
-                <strong>desenvolvedor web</strong>, focado em front-end e em experiências digitais que
-                sejam bonitas, funcionais e alinhadas ao seu objetivo.
-              </p>
-              
-              <p>
-                No meu trabalho, combino <strong>design limpo</strong>, <strong>organização visual</strong> e
-                <strong>boas práticas de desenvolvimento</strong> para que o site não seja apenas bonito,
-                mas também leve, rápido e fácil de navegar em qualquer dispositivo.
-              </p>
-              
-              <div class="about-highlight">
-                Meu compromisso é simples: entregar um projeto que você tenha orgulho de mostrar para os seus clientes
-                e que ajude o seu negócio a crescer no digital.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== FAQ (NOVO) - CORRIGIDO ===== -->
-      <section id="faq">
-        <div class="container">
-          <div class="section-header">
-            <div class="section-title-block">
-              <div class="section-tag">FAQ</div>
-              <h2 class="section-title">Para tirar suas dúvidas</h2>
-              <p class="section-sub">
-                Algumas respostas para as perguntas mais comuns sobre meus serviços.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq reveal" id="faqList">
-            <div class="qa">
-              <button type="button"><span>O que está incluso no projeto?</span><span>+</span></button>
-              <div class="a"><p>Layout responsivo, estrutura otimizada, CTA bem posicionado e seção de contato. Você pode pedir ajustes para alinhar com sua marca.</p></div>
-            </div>
-            <div class="qa">
-              <button type="button"><span>Em quanto tempo fica pronto?</span><span>+</span></button>
-              <div class="a"><p>Depende do escopo. Após o briefing, eu te passo um prazo claro e um plano de entrega por etapas.</p></div>
-            </div>
-            <div class="qa">
-              <button type="button"><span>Você faz manutenção ou atualizações?</span><span>+</span></button>
-              <div class="a"><p>Sim. Podemos combinar um pacote mensal ou atualizações pontuais quando você precisar.</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== CONTATO ===== -->
-      <section id="contato">
-        <div class="container">
-          <div class="section-header">
-            <div class="section-title-block">
-              <div class="section-tag">Contato</div>
-              <h2 class="section-title">Vamos construir algo incrível juntos</h2>
-              <p class="section-sub">
-                Entre em contato e vamos transformar sua ideia em uma experiência digital moderna,
-                profissional e com a identidade da sua marca.
-              </p>
-            </div>
-          </div>
-
-          <!-- WRAPPER (ESQUERDA + DIREITA) -->
-          <div class="contact-glass-wrapper">
-
-            <!-- BLOCO ESQUERDO — PREMIUM -->
-            <div class="contact-glass left reveal">
-              <div class="contact-stack">
-
-                <div class="info-item">
-                  <div class="info-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M4 6h16v12H4z"></path>
-                      <path d="M4 7l8 6 8-6"></path>
-                    </svg>
-                  </div>
-                  <div class="info-meta">
-                    <h4>E-mail</h4>
-                    <p>enterprise.wdl@gmail.com</p>
-                  </div>
-                </div>
-
-                <div class="info-item">
-                  <div class="info-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M6.5 3.5h11v17h-11z"></path>
-                      <path d="M10 19.5h4"></path>
-                    </svg>
-                  </div>
-                  <div class="info-meta" style="width:100%;">
-                    <h4>WhatsApp</h4>
-                    <p>+55 (11) 94803-8444</p>
-
-                    <div class="divider"></div>
-
-                    <button class="btn-premium btn-whats" type="button" onclick="abrirWhatsApp()">
-                      💬 Falar comigo agora
-                    </button>
-                  </div>
-                </div>
-
-                <div class="info-item">
-                  <div class="info-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"></path>
-                      <path d="M2 12h20"></path>
-                      <path d="M12 2c3.5 3 3.5 17 0 20"></path>
-                    </svg>
-                  </div>
-                  <div class="info-meta">
-                    <h4>Rede social</h4>
-
-                    <div class="social-row">
-                      <a class="btn-premium btn-ig" href="https://www.instagram.com/wdl.estudiodigital?igsh=MTNmOWIyZGtodzZheQ==" target="_blank" rel="noopener">
-                        Instagram
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            <!-- BLOCO DIREITO – FORM (ENVIA PARA EMAIL) -->
-            <div class="contact-glass right reveal">
-              <form class="contact-form" id="contactForm">
-                <div class="form-row">
-                  <div>
-                    <label>Nome completo</label>
-                    <input type="text" name="from_name" placeholder="Seu nome" required />
-                  </div>
-                  <div>
-                    <label>E-mail</label>
-                    <input type="email" name="reply_to" placeholder="voce@exemplo.com" required />
-                  </div>
-                </div>
-
-                <div class="form-row">
-                  <div>
-                    <label>Tipo de projeto</label>
-                    <input type="text" name="project_type" placeholder="Site, landing page, cardápio..." />
-                  </div>
-                  <div>
-                    <label>Prazo desejado</label>
-                    <input type="text" name="deadline" placeholder="Ex: próximo mês" />
-                  </div>
-                </div>
-
-                <div>
-                  <label>Conte um pouco da sua ideia</label>
-                  <textarea name="message" placeholder="Descreva brevemente o que você precisa..." required></textarea>
-                </div>
-
-                <button type="submit" class="btn-neon" id="submitBtn">
-                  Enviar mensagem ✉️
-                </button>
-
-                <p class="mini-info" id="formStatus">Entrarei em contato o mais rápido possível!</p>
-              </form>
-            </div>
-
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ===== FOOTER ===== -->
-    <footer>
-      <div class="container">
-        <div class="footer-inner">
-          <div>
-            <span class="footer-brand">WDL</span> — Estúdio de desenvolvimento web de Luis Santos.
-          </div>
-          <div class="footer-links">
-            <a href="#topo">Topo</a>
-            <a href="#servicos">Serviços</a>
-            <a href="#projetos">Projetos</a>
-            <a href="#contato">Contato</a>
-          </div>
-        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- ===== FAQ (NOVO) - CORRIGIDO ===== -->
+<section id="faq">
+<div class="container">
+<div class="section-header">
+<div class="section-title-block">
+<div class="section-tag">FAQ</div>
+<h2 class="section-title">Dúvidas frequentes</h2>
+<p class="section-sub">
+          Respostas rápidas para quem quer iniciar um projeto com a WDL.
+        </p>
+</div>
+</div>
+<div class="faq reveal" id="faqList">
+<div class="qa">
+<button type="button">
+<span>O que está incluso no projeto?</span>
+<span>+</span>
+</button>
+<div class="a">
+<p>Depende do serviço contratado, mas todos os projetos incluem layout responsivo, visual personalizado, estrutura organizada, botões de contato e ajustes finais antes da entrega.</p>
+</div>
+</div>
+<div class="qa">
+<button type="button">
+<span>Você cria sites para qualquer tipo de negócio?</span>
+<span>+</span>
+</button>
+<div class="a">
+<p>Sim. Desenvolvo sites para empresas, profissionais autônomos, prestadores de serviço, lojas, clínicas, restaurantes, eventos e negócios locais.</p>
+</div>
+</div>
+<div class="qa">
+<button type="button">
+<span>O cardápio digital funciona com QR Code?</span>
+<span>+</span>
+</button>
+<div class="a">
+<p>Sim. O cardápio pode ser acessado por link ou QR Code, facilitando o uso em mesas, balcões, embalagens, redes sociais e WhatsApp.</p>
+</div>
+</div>
+<div class="qa">
+<button type="button">
+<span>O app de agendamento confirma horários automaticamente?</span>
+<span>+</span>
+</button>
+<div class="a">
+<p>O sistema pode ser criado de forma simples, enviando solicitações por WhatsApp ou formulário. Também pode evoluir para uma versão mais completa com painel de controle, dependendo da necessidade do cliente.</p>
+</div>
+</div>
+<div class="qa">
+<button type="button">
+<span>Você faz manutenção depois da entrega?</span>
+<span>+</span>
+</button>
+<div class="a">
+<p>Sim. É possível contratar ajustes pontuais ou um plano mensal para atualizações, alterações de conteúdo e pequenas melhorias.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ===== CONTATO ===== -->
+<section id="contato">
+<div class="container">
+<div class="section-header">
+<div class="section-title-block">
+<div class="section-tag">Contato</div>
+<h2 class="section-title">Vamos criar uma presença digital mais profissional para o seu negócio?</h2>
+<p class="section-sub">
+          Me conte o que você precisa: um site, cardápio digital ou app de agendamento. Vou analisar sua ideia e indicar a melhor solução para o seu objetivo.
+        </p>
+</div>
+</div>
+<div class="contact-glass-wrapper">
+<div class="contact-glass left reveal">
+<div class="contact-stack">
+<div class="info-item">
+<div aria-hidden="true" class="info-icon">
+<svg viewbox="0 0 24 24">
+<path d="M4 6h16v12H4z"></path>
+<path d="M4 7l8 6 8-6"></path>
+</svg>
+</div>
+<div class="info-meta">
+<h4>E-mail</h4>
+<p>enterprise.wdl@gmail.com</p>
+</div>
+</div>
+<div class="info-item">
+<div aria-hidden="true" class="info-icon">
+<svg viewbox="0 0 24 24">
+<path d="M6.5 3.5h11v17h-11z"></path>
+<path d="M10 19.5h4"></path>
+</svg>
+</div>
+<div class="info-meta full">
+<h4>WhatsApp</h4>
+<p>+55 (11) 94803-8444</p>
+<div class="divider"></div>
+<button class="btn-premium btn-whats" data-whatsapp="" type="button">💬 Solicitar orçamento pelo WhatsApp</button>
+</div>
+</div>
+<div class="info-item">
+<div aria-hidden="true" class="info-icon">
+<svg viewbox="0 0 24 24">
+<path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"></path>
+<path d="M2 12h20"></path>
+<path d="M12 2c3.5 3 3.5 17 0 20"></path>
+</svg>
+</div>
+<div class="info-meta">
+<h4>Rede social</h4>
+<div class="social-row">
+<a class="btn-premium btn-ig" href="https://www.instagram.com/wdl.estudiodigital?igsh=MTNmOWIyZGtodzZheQ==" rel="noopener" target="_blank">Instagram</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="contact-glass right reveal">
+<form class="contact-form" id="contactForm">
+<div class="form-row">
+<div>
+<label>Nome completo</label>
+<input name="from_name" placeholder="Seu nome" required="" type="text"/>
+</div>
+<div>
+<label>Nome do negócio</label>
+<input name="business_name" placeholder="Ex: Barbearia, clínica, restaurante..." required="" type="text"/>
+</div>
+</div>
+<div class="form-row">
+<div>
+<label>WhatsApp</label>
+<input name="phone" placeholder="(11) 99999-9999" required="" type="tel"/>
+</div>
+<div>
+<label>E-mail</label>
+<input name="reply_to" placeholder="voce@exemplo.com" required="" type="email"/>
+</div>
+</div>
+<div class="form-row">
+<div>
+<label>Tipo de projeto</label>
+<select name="project_type" required="">
+<option value="">Selecione uma opção</option>
+<option value="Site profissional">Site profissional</option>
+<option value="Cardápio digital">Cardápio digital</option>
+<option value="App de agendamento">App de agendamento</option>
+<option value="Ainda não sei">Ainda não sei</option>
+</select>
+</div>
+<div>
+<label>Prazo desejado</label>
+<input name="deadline" placeholder="Ex: esta semana, próximo mês..." type="text"/>
+</div>
+</div>
+<div>
+<label>Conte um pouco sobre o que você precisa</label>
+<textarea name="message" placeholder="Descreva seu negócio, objetivo e o que você gostaria de criar..." required=""></textarea>
+</div>
+<button class="btn-neon" id="submitBtn" type="submit">Enviar solicitação ✉️</button>
+<p class="mini-info" id="formStatus">Receberei sua solicitação e entrarei em contato para entender melhor o projeto.</p>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ===== FOOTER ===== -->
+<footer>
+<div class="container">
+<div class="footer-inner">
+<div><span class="footer-brand">WDL</span> — Sites, cardápios digitais e apps de agendamento.</div>
+<div class="footer-links"><a href="#topo">Topo</a><a href="#servicos">Serviços</a><a href="#processo">Como funciona</a><a href="#projetos">Modelos</a><a href="#contato">Contato</a></div>
+</div>
+</div>
+</footer>
+</div>
+<!-- Preview de modelos -->
+<div class="preview-modal" id="previewModal" aria-hidden="true">
+  <div class="preview-backdrop" data-preview-close></div>
+  <div class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="preview-header">
+      <div>
+        <span class="preview-kicker">Prévia do projeto</span>
+        <h3 id="previewTitle">Modelo WDL</h3>
       </div>
-    </footer>
+      <div class="preview-header-actions">
+        <a class="preview-open-new" id="previewOpenNew" href="#" target="_blank" rel="noopener">Abrir em nova aba</a>
+        <button class="preview-close" type="button" data-preview-close aria-label="Fechar prévia">×</button>
+      </div>
+    </div>
+    <div class="preview-frame-wrap">
+      <iframe id="previewFrame" title="Prévia do projeto WDL" loading="lazy"></iframe>
+    </div>
+    <p class="preview-note">Caso a prévia não carregue dentro da janela, use o botão “Abrir em nova aba”.</p>
   </div>
+</div>
 
-  <!-- Floating actions -->
-  <div class="float-actions" aria-label="Ações rápidas">
-    <button class="fab whats" type="button" onclick="abrirWhatsApp()" aria-label="Abrir WhatsApp">💬</button>
-    <button class="fab top" type="button" id="btnTop" aria-label="Voltar ao topo">↑</button>
-  </div>
+<!-- Floating actions -->
+<div aria-label="Ações rápidas" class="float-actions">
+<button aria-label="Abrir WhatsApp" class="fab whats" data-whatsapp="" type="button">💬</button>
+<button aria-label="Voltar ao topo" class="fab top" id="btnTop" type="button">↑</button>
+</div>
+<!-- Firebase -->
 
-  <!-- Firebase -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+<!-- ===== JS ===== -->
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDELW3z8Wd7vMNNS9szLoPL4heyINJTtqE",
-      authDomain: "wdl-web-developer.firebaseapp.com",
-      projectId: "wdl-web-developer",
-      storageBucket: "wdl-web-developer.firebasestorage.app",
-      messagingSenderId: "483227150358",
-      appId: "1:483227150358:web:a9bec2c7db227763eced37"
-    };
-
-    initializeApp(firebaseConfig);
-    console.log("🔥 Firebase conectado com sucesso");
-  </script>
-
-  <!-- ===== JS ===== -->
-  <script>
-    // Toggle menu mobile
-    const navToggle = document.getElementById("navToggle");
-    const navMobile = document.getElementById("navMobile");
-
-    if (navToggle && navMobile) {
-      navToggle.addEventListener("click", () => {
-        navMobile.classList.toggle("open");
-      });
-
-      navMobile.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-          navMobile.classList.remove("open");
-        });
-      });
-    }
-
-    // ===== THEME TOGGLE (Dark / Light) =====
-    const themeToggle = document.getElementById("themeToggle");
-    const themeLabel = document.getElementById("themeLabel");
-    const themeIcon  = document.getElementById("themeIcon");
-
-    const themeToggleMobile = document.getElementById("themeToggleMobile");
-    const themeLabelMobile = document.getElementById("themeLabelMobile");
-    const themeIconMobile  = document.getElementById("themeIconMobile");
-
-    function atualizarLabelTema() {
-      const isLight = document.body.classList.contains("light-theme");
-      const label = isLight ? "Light" : "Dark";
-      const icon  = isLight ? "☀️" : "🌙";
-
-      if (themeLabel) themeLabel.textContent = label;
-      if (themeIcon) themeIcon.textContent = icon;
-
-      if (themeLabelMobile) themeLabelMobile.textContent = label;
-      if (themeIconMobile) themeIconMobile.textContent = icon;
-    }
-
-    function alternarTema() {
-      document.body.classList.toggle("light-theme");
-      atualizarLabelTema();
-    }
-
-    if (themeToggle) themeToggle.addEventListener("click", alternarTema);
-    if (themeToggleMobile) themeToggleMobile.addEventListener("click", alternarTema);
-    atualizarLabelTema();
-
-    // ===== WhatsApp – seu número =====
-    function abrirWhatsApp() {
-      const numero = "5511948038444";
-      const texto = encodeURIComponent("Olá! Vi o site da WDL e quero falar sobre um projeto.");
-      const url = `https://wa.me/${numero}?text=${texto}`;
-      window.open(url, "_blank");
-    }
-
-    // ===== Scroll progress + Top button =====
-    const progressBar = document.getElementById("progressBar");
-    const btnTop = document.getElementById("btnTop");
-
-    function onScroll() {
-      const doc = document.documentElement;
-      const scrollTop = doc.scrollTop || document.body.scrollTop;
-      const scrollHeight = doc.scrollHeight - doc.clientHeight;
-      const p = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-      if (progressBar) progressBar.style.width = p.toFixed(2) + "%";
-
-      if (btnTop) {
-        if (scrollTop > 600) btnTop.classList.add("show");
-        else btnTop.classList.remove("show");
-      }
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    if (btnTop) {
-      btnTop.addEventListener("click", () => {
-        document.getElementById("topo").scrollIntoView({ behavior: "smooth" });
-      });
-    }
-
-    // ===== Reveal on scroll (IntersectionObserver) =====
-    const revealEls = document.querySelectorAll(".reveal, .stagger");
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-
-    revealEls.forEach(el => io.observe(el));
-
-    // ===== Counters (Resultados) =====
-    function animateCount(el, to) {
-      const prefersReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (prefersReduce) { el.textContent = to; return; }
-
-      const start = 0;
-      const duration = 900;
-      const startTime = performance.now();
-      const isInt = Number.isInteger(to);
-
-      function tick(now) {
-        const t = Math.min(1, (now - startTime) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
-        const val = start + (to - start) * eased;
-        el.textContent = isInt ? Math.round(val) : val.toFixed(0);
-        if (t < 1) requestAnimationFrame(tick);
-        else el.textContent = to;
-      }
-      requestAnimationFrame(tick);
-    }
-
-    const stats = document.getElementById("stats");
-    if (stats) {
-      const ioStats = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            stats.querySelectorAll(".count").forEach(c => {
-              const to = Number(c.getAttribute("data-to") || "0");
-              animateCount(c, to);
-            });
-            ioStats.disconnect();
-          }
-        });
-      }, { threshold: 0.18 });
-      ioStats.observe(stats);
-    }
-
-    // ===== Depoimentos slider =====
-    const testimonials = [
-      {
-        quote: "“O visual ficou muito bom e a navegação ficou fluída.”",
-        name: "Mirella Silva Buarque",
-        role: "Empreendedora",
-      },
-      {
-        quote: "“Gostei bastante do convite para o nosso evento, ficou sensacional.”",
-        name: "Bruno Martins Azevedo",
-        role: "Negócios locais",
-      },
-      {
-        quote: "“O sistema de comanda está ajudando bastante nos que tem o café da manhã.”",
-        name: "Carla Souza de Almeida",
-        role: "Négocios locais",
-      }
-    ];
-
-    const tQuote = document.getElementById("tQuote");
-    const tName  = document.getElementById("tName");
-    const tRole  = document.getElementById("tRole");
-    const tAvatar= document.getElementById("tAvatar");
-    const tIndex = document.getElementById("tIndex");
-    const tTotal = document.getElementById("tTotal");
-
-    const tPrev  = document.getElementById("tPrev");
-    const tNext  = document.getElementById("tNext");
-
-    let tPos = 0;
-
-    function renderTestimonial() {
-      const t = testimonials[tPos];
-      if (tQuote) tQuote.textContent = t.quote;
-      if (tName) tName.textContent = t.name;
-      if (tRole) tRole.textContent = t.role;
-      if (tAvatar) tAvatar.textContent = (t.name || "A").trim()[0].toUpperCase();
-      if (tIndex) tIndex.textContent = String(tPos + 1);
-      if (tTotal) tTotal.textContent = String(testimonials.length);
-    }
-
-    if (tPrev && tNext) {
-      tPrev.addEventListener("click", () => { tPos = (tPos - 1 + testimonials.length) % testimonials.length; renderTestimonial(); });
-      tNext.addEventListener("click", () => { tPos = (tPos + 1) % testimonials.length; renderTestimonial(); });
-    }
-    renderTestimonial();
-
-    // ===== FAQ accordion =====
-    const faqList = document.getElementById("faqList");
-    if (faqList) {
-      faqList.querySelectorAll(".qa").forEach((item) => {
-        const btn = item.querySelector("button");
-        btn.addEventListener("click", () => {
-          const isOpen = item.classList.contains("open");
-          // fecha outros (comportamento "premium")
-          faqList.querySelectorAll(".qa.open").forEach(x => x.classList.remove("open"));
-          if (!isOpen) item.classList.add("open");
-        });
-      });
-    }
-
-    // ============================
-    //   EMAILJS - ENVIO DE FORM
-    // ============================
-    const EMAILJS_PUBLIC_KEY  = "I2j905xQS6QhRPdGz";
-    const EMAILJS_SERVICE_ID  = "service_n7um5y9";
-    const EMAILJS_TEMPLATE_ID = "template_hh2nvwi";
-
-    (function initEmailJS() {
-      if (typeof emailjs === "undefined") {
-        console.error("EmailJS não carregou. Verifique o <script src> no <head>.");
-        return;
-      }
-      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-    })();
-
-    const form = document.getElementById("contactForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const formStatus = document.getElementById("formStatus");
-
-    if (form) {
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Enviando...";
-        formStatus.textContent = "Enviando sua mensagem…";
-
-        try {
-          await emailjs.sendForm(
-            EMAILJS_SERVICE_ID,
-            EMAILJS_TEMPLATE_ID,
-            form,
-            { publicKey: EMAILJS_PUBLIC_KEY }
-          );
-
-          submitBtn.textContent = "Enviado ✅";
-          formStatus.textContent = "Mensagem enviada com sucesso! Vou te responder em breve.";
-          form.reset();
-
-        } catch (err) {
-          console.error("EmailJS error:", err);
-          submitBtn.textContent = "Erro ❌";
-
-          const msg =
-            (err && (err.text || err.message)) ||
-            "Não foi possível enviar. Verifique suas configurações do EmailJS.";
-
-          formStatus.textContent = msg;
-          alert("Falha ao enviar: " + msg);
-
-        } finally {
-          setTimeout(() => {
-            submitBtn.textContent = "Enviar mensagem ✉️";
-            submitBtn.disabled = false;
-          }, 2500);
-        }
-      });
-    }
-  </script>
-</body>
+<script src="script.js"></script></body>
 </html>
