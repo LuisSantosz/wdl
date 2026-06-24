@@ -189,10 +189,18 @@ if (faqList) {
 const previewModal = document.getElementById("previewModal");
 const previewFrame = document.getElementById("previewFrame");
 const previewTitle = document.getElementById("previewTitle");
+<<<<<<< HEAD
 let lastPreviewTrigger = null;
 
 function abrirPreview(card) {
   if (!previewModal || !previewFrame || !previewTitle || !card) return;
+=======
+const previewOpenNew = document.getElementById("previewOpenNew");
+let lastPreviewTrigger = null;
+
+function abrirPreview(card) {
+  if (!previewModal || !previewFrame || !previewTitle || !previewOpenNew || !card) return;
+>>>>>>> a205991cfd3934e708e61fc7fdd13a8afc54da57
 
   const url = card.getAttribute("data-preview-url");
   const title = card.getAttribute("data-preview-title") || "Modelo WDL";
@@ -201,6 +209,10 @@ function abrirPreview(card) {
   lastPreviewTrigger = card;
   previewTitle.textContent = title;
   previewFrame.src = url;
+<<<<<<< HEAD
+=======
+  previewOpenNew.href = url;
+>>>>>>> a205991cfd3934e708e61fc7fdd13a8afc54da57
   previewModal.classList.add("open");
   previewModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("preview-lock");
@@ -300,4 +312,8 @@ if (form) {
       }, 2500);
     }
   });
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> a205991cfd3934e708e61fc7fdd13a8afc54da57

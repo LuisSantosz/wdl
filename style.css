@@ -2250,6 +2250,7 @@ select {
   .project-thumb { height: 190px; }
   .preview-note { font-size: .72rem; }
 }
+<<<<<<< HEAD
 
 
 /* ===== MODELOS — VISUAL CLEAN WDL ===== */
@@ -2509,3 +2510,5 @@ body.light-theme .project-preview-btn {
   }
 }
 
+=======
+>>>>>>> a205991cfd3934e708e61fc7fdd13a8afc54da57
