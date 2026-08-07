@@ -99,6 +99,42 @@ if (btnTop) {
   });
 }
 
+// ===== Motion upgrade: seção, cabeçalho e navegação =====
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+document.querySelectorAll("section .section-header, .contact-glass, .faq-wrap").forEach((el) => {
+  el.classList.add("reveal");
+});
+
+const siteHeader = document.querySelector("header");
+const setHeaderState = () => {
+  if (!siteHeader) return;
+  siteHeader.classList.toggle("scrolled", window.scrollY > 18);
+};
+setHeaderState();
+window.addEventListener("scroll", setHeaderState, { passive: true });
+
+const navAnchors = [...document.querySelectorAll('.nav-desktop nav a[href^="#"]')];
+const observedSections = navAnchors
+  .map((a) => document.querySelector(a.getAttribute("href")))
+  .filter(Boolean);
+
+if ("IntersectionObserver" in window && observedSections.length) {
+  const navObserver = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+    if (!visible) return;
+
+    navAnchors.forEach((a) => {
+      a.classList.toggle("active", a.getAttribute("href") === `#${visible.target.id}`);
+    });
+  }, { rootMargin: "-35% 0px -55% 0px", threshold: [0, .15, .35] });
+
+  observedSections.forEach((section) => navObserver.observe(section));
+}
+
 // ===== Reveal on scroll =====
 const revealEls = document.querySelectorAll(".reveal, .stagger");
 
@@ -181,6 +217,59 @@ if (faqList) {
       const isOpen = item.classList.contains("open");
       faqList.querySelectorAll(".qa.open").forEach((x) => x.classList.remove("open"));
       if (!isOpen) item.classList.add("open");
+    });
+  });
+}
+
+// ===== Miniaturas com visualização real dos projetos =====
+const liveProjectFrames = document.querySelectorAll(".project-live-frame[data-src]");
+
+function loadProjectFrame(frame) {
+  if (!frame || frame.dataset.loaded === "true") return;
+
+  frame.dataset.loaded = "true";
+  frame.addEventListener("load", () => {
+    frame.classList.add("loaded");
+    frame.closest(".live-site-viewport")?.classList.add("preview-loaded");
+  }, { once: true });
+
+  frame.src = frame.dataset.src;
+}
+
+if ("IntersectionObserver" in window && !reduceMotion) {
+  const frameObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      loadProjectFrame(entry.target);
+      frameObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: "280px 0px", threshold: 0.01 });
+
+  liveProjectFrames.forEach((frame) => frameObserver.observe(frame));
+} else {
+  liveProjectFrames.forEach(loadProjectFrame);
+}
+
+if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".project-card.preview-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      const rotateY = (x - .5) * 5.5;
+      const rotateX = (.5 - y) * 4.2;
+
+      card.style.setProperty("--tilt-x", `${rotateX.toFixed(2)}deg`);
+      card.style.setProperty("--tilt-y", `${rotateY.toFixed(2)}deg`);
+      card.style.setProperty("--shine-x", `${(x * 100).toFixed(1)}%`);
+      card.style.setProperty("--shine-y", `${(y * 100).toFixed(1)}%`);
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+      card.style.setProperty("--shine-x", "50%");
+      card.style.setProperty("--shine-y", "20%");
     });
   });
 }
@@ -301,3 +390,11 @@ if (form) {
     }
   });
 }
+
+// ===== WDL V3: robustez das miniaturas ao vivo =====
+document.querySelectorAll(".project-live-frame").forEach((frame) => {
+  frame.addEventListener("error", () => {
+    const viewport = frame.closest(".live-site-viewport");
+    if (viewport) viewport.classList.add("preview-error");
+  });
+});
