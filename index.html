@@ -1,633 +1,146 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"/>
-<title>WDL | Soluções Digitais Premium</title>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="WDL - Sites profissionais, cardápios digitais e apps de agendamento com visual premium, navegação intuitiva e foco em captação de clientes." name="description"/>
-<!-- Fontes -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="style.css?v=20260807-2218" rel="stylesheet"/>
-<!-- EmailJS -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WDL Studio — Sites que transformam visitas em clientes</title>
+  <meta name="description" content="Sites estratégicos, cardápios digitais e experiências de agendamento para negócios que querem transmitir confiança e receber mais contatos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="style.css?v=20260902" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
-<!-- BG visual premium -->
-<div aria-hidden="true" class="bg-blobs">
-<div class="blob b1"></div>
-<div class="blob b2"></div>
-<div class="blob b3"></div>
-</div>
-<!-- Progress bar -->
-<div aria-hidden="true" class="progress"><i id="progressBar"></i></div>
-<div class="page" id="topo">
-<!-- ===== HEADER ===== -->
-<header>
-<div class="container">
-<div class="header-inner">
-<div class="logo">
-<img alt="WDL Web Developer" class="logo-image" src="img/logo-wdl-png.png"/>
-<div>
-<div class="logo-text-main">Estúdio Digital</div>
-<div class="logo-text-sub">Soluções premium</div>
-</div>
-</div>
-<div class="nav-desktop">
-<nav><a href="#servicos">Serviços</a><a href="#processo">Como funciona</a><a href="#projetos">Modelos</a><a href="#faq">FAQ</a><a href="#contato">Contato</a></nav>
-<button aria-label="Alternar tema" class="theme-toggle" id="themeToggle" type="button">
-<span class="icon" id="themeIcon">🌙</span>
-<span id="themeLabel">Dark</span>
-</button>
-<button class="btn-header-cta" data-scroll="#contato" type="button">
-<span class="icon">⚡</span>
-<span>Solicitar orçamento</span>
-</button>
-</div>
-<!-- Menu mobile -->
-<button aria-label="Abrir menu" class="nav-mobile-toggle" id="navToggle" type="button">
-<span></span>
-</button>
-</div>
-<div class="nav-mobile" id="navMobile"><a href="#servicos">Serviços</a><a href="#processo">Como funciona</a><a href="#projetos">Modelos</a><a href="#faq">FAQ</a><a href="#contato">Contato</a><button aria-label="Alternar tema" class="theme-toggle" id="themeToggleMobile" type="button">
-<span class="icon" id="themeIconMobile">🌙</span>
-<span id="themeLabelMobile">Dark</span>
-</button></div>
-</div>
-</header>
-<!-- ===== HERO ===== -->
-<main>
-<section class="hero">
-<div class="container">
-<div class="hero-grid">
-<div class="hero-left reveal">
-<h1 class="hero-title">
-          Soluções digitais premium para o seu negócio <span class="highlight">captar mais clientes</span>.
-        </h1>
-<p class="hero-subtitle">
-          A <strong>WDL</strong> desenvolve <strong>sites profissionais, cardápios digitais e apps de agendamento</strong>
-          com visual sofisticado, navegação intuitiva e botões estratégicos para transformar visitantes em contatos pelo WhatsApp.
-        </p>
-<div class="hero-cta-row">
-<button class="btn-primary" data-scroll="#servicos" type="button">
-<span>🚀</span>
-<span>Conhecer serviços</span>
-</button>
-<button class="btn-outline" data-whatsapp="" type="button">
-<span>💬</span>
-<span>Solicitar orçamento</span>
-</button>
-</div>
-<div class="hero-meta">
-<div class="hero-meta-item">
-<strong>Visual premium</strong>
-            Design moderno para transmitir confiança e valorizar sua marca.
-          </div>
-<div class="hero-meta-item">
-<strong>Captação simples</strong>
-            WhatsApp, formulário, link na bio e QR Code para facilitar o contato.
-          </div>
-</div>
-</div>
-<div aria-label="Prévia visual das soluções WDL" class="hero-showcase reveal">
-<div class="showcase-window">
-<div class="showcase-topbar">
-<div class="showcase-dots"><i></i><i></i><i></i></div>
-<span>wdl.studio / projeto</span>
-<b>● online</b>
-</div>
-<div class="showcase-content">
-<div class="showcase-kicker">Experiência digital</div>
-<strong>Design que organiza, valoriza e converte.</strong>
-<p>Estruturas responsivas pensadas para transformar uma boa primeira impressão em contato.</p>
-<div class="showcase-metrics">
-<div><span>01</span><small>Identidade</small></div>
-<div><span>02</span><small>Experiência</small></div>
-<div><span>03</span><small>Conversão</small></div>
-</div>
-<div class="showcase-action">
-<span>Projeto pronto para celular</span>
-<i>↗</i>
-</div>
-</div>
-</div>
-<div class="float-chip chip-site"><span>✦</span> Sites premium</div>
-<div class="float-chip chip-menu"><span>⌁</span> Cardápios QR</div>
-<div class="float-chip chip-app"><span>◷</span> Agendamentos</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ===== RESULTADOS (NOVO) ===== -->
-<section id="resultados">
-<div class="container">
-<div class="section-header">
-<div class="section-title-block">
-<div class="section-tag">Captação</div>
-<h2 class="section-title">Seu cliente precisa entender, confiar e chamar você com facilidade</h2>
-<p class="section-sub">
-          Cada projeto é planejado para apresentar sua empresa de forma clara, destacar seus serviços e direcionar o visitante para uma ação simples: chamar no WhatsApp, enviar um formulário ou realizar um agendamento.
-        </p>
-</div>
-</div>
-<div class="stats-grid stagger reveal" id="stats">
-<div class="stat">
-<h3><span class="count" data-to="100">0</span>%</h3>
-<p>Layout responsivo, pensado primeiro para celulares e depois para tablet e computador.</p>
-<small>Mobile first</small>
-</div>
-<div class="stat">
-<h3><span class="count" data-to="1">0</span> clique</h3>
-<p>Botões diretos para WhatsApp, formulário ou solicitação de orçamento.</p>
-<small>Contato sem complicação</small>
-</div>
-<div class="stat">
-<h3><span class="count" data-to="3">0</span> soluções</h3>
-<p>Sites profissionais, cardápios digitais e apps de agendamento para diferentes tipos de negócio.</p>
-<small>Serviços objetivos</small>
-</div>
-<div class="stat">
-<h3><span class="count" data-to="48">0</span>h</h3>
-<p>Projetos simples podem ser iniciados rapidamente após o envio das informações principais.</p>
-<small>Agilidade na criação</small>
-</div>
-</div>
-</div>
-</section>
-<!-- ===== SERVIÇOS ===== -->
-<section id="servicos">
-<div class="container">
-<div class="section-header">
-<div class="section-title-block">
-<div class="section-tag">Serviços</div>
-<h2 class="section-title">Serviços criados para destacar sua empresa no digital</h2>
-<p class="section-sub">
-          Soluções com visual premium, navegação simples e foco em conversão para que seu cliente entenda o que você oferece e entre em contato com facilidade.
-        </p>
-</div>
-<div class="section-note">
-        O foco é unir <strong>design sofisticado</strong>, <strong>clareza nas informações</strong> e <strong>captação pelo WhatsApp</strong>.
-      </div>
-</div>
-<div class="services-grid featured-services stagger reveal">
-<article class="service-card featured">
-<div class="service-icon">💻</div>
-<h3 class="service-title">Sites profissionais</h3>
-<p class="service-desc">
-          Sites modernos e responsivos para empresas, marcas e profissionais que precisam transmitir confiança e apresentar seus serviços com clareza.
-        </p>
-<ul class="service-list">
-<li>Visual premium e personalizado</li>
-<li>Botões de WhatsApp e formulário</li>
-<li>Ideal para empresas e prestadores de serviço</li>
-</ul>
-<span class="service-pill">Presença digital profissional</span>
-<div class="service-actions">
-<button class="btn-service" data-service="Site profissional" data-whatsapp="" type="button">Quero um site profissional</button>
-</div>
-</article>
-<article class="service-card featured">
-<div class="service-icon">🍽️</div>
-<h3 class="service-title">Cardápios digitais</h3>
-<p class="service-desc">
-          Cardápios online elegantes e fáceis de acessar por link ou QR Code, ideais para restaurantes, lanchonetes, cafés, bares, docerias e eventos.
-        </p>
-<ul class="service-list">
-<li>Acesso por QR Code</li>
-<li>Categorias, preços e descrições</li>
-<li>Pedido direto pelo WhatsApp</li>
-</ul>
-<span class="service-pill">Praticidade para vender mais</span>
-<div class="service-actions">
-<button class="btn-service" data-service="Cardápio digital" data-whatsapp="" type="button">Quero um cardápio digital</button>
-</div>
-</article>
-<article class="service-card featured">
-<div class="service-icon">📅</div>
-<h3 class="service-title">App de agendamento</h3>
-<p class="service-desc">
-          Sistema simples e intuitivo para clientes escolherem serviços, datas e horários, facilitando a organização do atendimento.
-        </p>
-<ul class="service-list">
-<li>Lista de serviços disponíveis</li>
-<li>Escolha de data e horário</li>
-<li>Envio da solicitação por WhatsApp ou formulário</li>
-</ul>
-<span class="service-pill">Para negócios com horário marcado</span>
-<div class="service-actions">
-<button class="btn-service" data-service="App de agendamento" data-whatsapp="" type="button">Quero um app de agendamento</button>
-</div>
-</article>
-</div>
-</div>
-</section><section id="publico">
-<div class="container">
-<div class="section-header">
-<div class="section-title-block">
-<div class="section-tag">Para quem é</div>
-<h2 class="section-title">Ideal para negócios que querem parecer mais profissionais</h2>
-<p class="section-sub">
-          A WDL atende empresas e profissionais que desejam melhorar sua presença online, organizar informações e facilitar o contato com clientes.
-        </p>
-</div>
-</div>
-<div class="audience-grid stagger reveal">
-<article class="audience-card">
-<div class="audience-icon">💈</div>
-<h3>Barbearias e salões</h3>
-<p>Sites e apps de agendamento para organizar horários e facilitar o contato.</p>
-</article>
-<article class="audience-card">
-<div class="audience-icon">🍔</div>
-<h3>Restaurantes e lanchonetes</h3>
-<p>Cardápios digitais com QR Code, categorias e botão de pedido pelo WhatsApp.</p>
-</article>
-<article class="audience-card">
-<div class="audience-icon">✨</div>
-<h3>Clínicas e estética</h3>
-<p>Páginas profissionais com serviços, localização, diferenciais e agendamento.</p>
-</article>
-<article class="audience-card">
-<div class="audience-icon">🛠️</div>
-<h3>Prestadores de serviço</h3>
-<p>Sites objetivos para apresentar trabalhos, gerar confiança e receber orçamentos.</p>
-</article>
-</div>
-</div>
-</section>
-<!-- ===== PROCESSO (NOVO) ===== -->
-<section id="processo">
-<div class="container">
-<div class="section-header">
-<div class="section-title-block">
-<div class="section-tag">Como funciona</div>
-<h2 class="section-title">Um processo simples para tirar sua ideia do papel</h2>
-<p class="section-sub">
-          Do primeiro contato até a publicação, o projeto é conduzido com clareza, organização e foco no objetivo do seu negócio.
-        </p>
-</div>
-</div>
-<div class="process-grid stagger reveal">
-<div class="step">
-<div class="k">
-<div class="num">1</div>
-<h3>Entendimento do projeto</h3>
-</div>
-<p>Conversamos sobre seu negócio, seus serviços, seu público e o objetivo principal: vender, captar contatos, receber pedidos ou organizar agendamentos.</p>
-</div>
-<div class="step">
-<div class="k">
-<div class="num">2</div>
-<h3>Criação da experiência digital</h3>
-</div>
-<p>Desenvolvo o layout com visual premium, navegação intuitiva e botões estratégicos para facilitar a ação do cliente.</p>
-</div>
-<div class="step">
-<div class="k">
-<div class="num">3</div>
-<h3>Entrega e publicação</h3>
-</div>
-<p>Após os ajustes finais, você recebe o link pronto para divulgar no Instagram, WhatsApp, cartão, QR Code ou anúncios.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- ===== PROJETOS ===== -->
-<section id="projetos">
-<div class="container">
-<div class="section-header">
-<div class="section-title-block">
-<div class="section-tag">Modelos</div>
-<h2 class="section-title">Modelos que posso desenvolver para o seu negócio</h2>
-<p class="section-sub">
-          Estruturas adaptáveis ao seu segmento, com visual sofisticado e caminhos claros para o cliente entrar em contato.
-        </p>
-</div>
-</div>
-<div class="projects-grid preview-grid stagger reveal">
-<article class="project-card preview-card" data-preview-title="Site premium institucional" data-preview-url="https://luissantosz.github.io/edel-white-ciosp2026/" role="button" tabindex="0">
-<div class="project-thumb project-live-preview">
-  <div class="live-browser-bar"><span class="live-dots"><i></i><i></i><i></i></span><span class="live-status">Prévia ao vivo</span></div>
-  <div class="live-site-viewport"><iframe aria-hidden="true" class="project-live-frame" data-src="https://luissantosz.github.io/edel-white-ciosp2026/" loading="lazy" tabindex="-1" title="Prévia do site institucional"></iframe></div>
-  <div class="live-preview-caption"><span>Institucional</span><b>Visualização real</b></div>
-</div>
-<div class="project-body">
-  <h3 class="project-title">Site profissional premium</h3>
-  <p class="project-desc">Exemplo de site com apresentação sofisticada, seções comerciais, identidade visual forte e botões de contato para captação.</p>
-  <div class="project-actions"><button class="project-preview-btn" type="button">Explorar projeto <span aria-hidden="true">↗</span></button></div>
-</div>
-</article>
-
-<article class="project-card preview-card project-featured" data-preview-title="Convite de casamento digital" data-preview-url="https://luissantosz.github.io/convite-casamento/" role="button" tabindex="0">
-<div class="project-thumb project-live-preview">
-  <div class="live-browser-bar"><span class="live-dots"><i></i><i></i><i></i></span><span class="live-status">Experiência premium</span></div>
-  <div class="live-site-viewport"><iframe aria-hidden="true" class="project-live-frame" data-src="https://luissantosz.github.io/convite-casamento/" loading="lazy" tabindex="-1" title="Prévia do convite de casamento digital"></iframe></div>
-  <div class="live-preview-caption"><span>Convite Digital</span><b>Casamento • RSVP</b></div>
-</div>
-<div class="project-body">
-  <h3 class="project-title">Convite de casamento digital</h3>
-  <p class="project-desc">Convite digital elegante e interativo, com informações do evento, localização, confirmação de presença e experiência personalizada para os convidados.</p>
-  <div class="project-actions"><button class="project-preview-btn" type="button">Explorar projeto <span aria-hidden="true">↗</span></button></div>
-</div>
-</article>
-
-<article class="project-card preview-card project-featured burger-project" data-preview-title="Cardápio WDL Burger" data-preview-url="https://luissantosz.github.io/wdl-burger/" role="button" tabindex="0">
-<div class="project-thumb project-live-preview">
-  <div class="live-browser-bar"><span class="live-dots"><i></i><i></i><i></i></span><span class="live-status">Novo projeto</span></div>
-  <div class="live-site-viewport"><iframe aria-hidden="true" class="project-live-frame" data-src="https://luissantosz.github.io/wdl-burger/" loading="lazy" tabindex="-1" title="Prévia do cardápio WDL Burger"></iframe></div>
-  <div class="live-preview-caption"><span>WDL BURGER</span><b>Cardápio premium</b></div>
-</div>
-<div class="project-body">
-  <h3 class="project-title">Cardápio WDL Burger</h3>
-  <p class="project-desc">Cardápio digital sofisticado para hamburguerias, com fotos em destaque, categorias, navegação fluida e experiência responsiva para pedidos pelo celular.</p>
-  <div class="project-actions"><button class="project-preview-btn" type="button">Explorar projeto <span aria-hidden="true">↗</span></button></div>
-</div>
-</article>
-
-<article class="project-card preview-card" data-preview-title="Cardápio de venda para adega" data-preview-url="https://luissantosz.github.io/DrinkHouse/" role="button" tabindex="0">
-<div class="project-thumb project-live-preview">
-  <div class="live-browser-bar"><span class="live-dots"><i></i><i></i><i></i></span><span class="live-status">Prévia ao vivo</span></div>
-  <div class="live-site-viewport"><iframe aria-hidden="true" class="project-live-frame" data-src="https://luissantosz.github.io/DrinkHouse/" loading="lazy" tabindex="-1" title="Prévia do cardápio DrinkHouse"></iframe></div>
-  <div class="live-preview-caption"><span>DrinkHouse</span><b>Vitrine + pedidos</b></div>
-</div>
-<div class="project-body">
-  <h3 class="project-title">Cardápio de venda para adega</h3>
-  <p class="project-desc">Exemplo de vitrine digital para apresentar produtos, organizar categorias e direcionar o cliente para pedido ou atendimento.</p>
-  <div class="project-actions"><button class="project-preview-btn" type="button">Explorar projeto <span aria-hidden="true">↗</span></button></div>
-</div>
-</article>
-</div>
-</div>
-</section>
-<!-- ===== DEPOIMENTOS (NOVO) ===== -->
-<section id="beneficios">
-<div class="container">
-<div class="section-header">
-<div class="section-title-block">
-<div class="section-tag">Diferenciais</div>
-<h2 class="section-title">Seu negócio fácil de encontrar, entender e contratar</h2>
-<p class="section-sub">
-          Um cliente interessado não quer perder tempo procurando informações. A página precisa explicar, gerar confiança e conduzir para o contato.
-        </p>
-</div>
-</div>
-<div class="benefits-grid stagger reveal">
-<article class="benefit-card">
-<div class="benefit-icon">📌</div>
-<h3>Mais clareza</h3>
-<p>Informações organizadas para o cliente entender rapidamente o que você oferece.</p>
-</article>
-<article class="benefit-card">
-<div class="benefit-icon">🛡️</div>
-<h3>Mais confiança</h3>
-<p>Visual profissional que fortalece a imagem da sua marca e melhora a primeira impressão.</p>
-</article>
-<article class="benefit-card">
-<div class="benefit-icon">💬</div>
-<h3>Mais contatos</h3>
-<p>Botões estratégicos para WhatsApp, formulário ou agendamento online.</p>
-</article>
-<article class="benefit-card">
-<div class="benefit-icon">📱</div>
-<h3>Mais praticidade</h3>
-<p>Projetos pensados para funcionar bem no celular, onde a maioria dos clientes acessa.</p>
-</article>
-</div>
-</div>
-</section>
-<!-- ===== SOBRE (SIMPLIFICADO) ===== -->
-<section id="sobre">
-<div class="container">
-<div class="section-header">
-<div class="section-title-block">
-<div class="section-tag">Sobre</div>
-<h2 class="section-title">A WDL cria presença digital com aparência premium e foco em resultado</h2>
-<p class="section-sub">
-          Mais do que criar páginas bonitas, a proposta é construir uma experiência clara, funcional e preparada para gerar contatos.
-        </p>
-</div>
-</div>
-<div class="about-grid">
-<div class="about-text reveal">
-<p>
-          A <strong>WDL</strong> nasceu com o objetivo de ajudar pequenos negócios, empresas e profissionais a terem uma presença digital mais bonita, clara e eficiente.
-        </p>
-<p>
-          Meu nome é <strong>Luis Henrique Santos de Queiroz</strong>, sou desenvolvedor web e crio soluções digitais com foco em design, organização visual e experiência do usuário.
-        </p>
-<p>
-          Cada projeto é pensado para transmitir confiança, facilitar o contato com o cliente e valorizar a identidade do negócio. Seja um site profissional, um cardápio digital ou um app de agendamento, a proposta é entregar algo moderno, intuitivo e preparado para gerar resultado.
-        </p>
-<div class="about-highlight">
-          Posicionamento: sites, cardápios digitais e apps de agendamento com visual premium, navegação intuitiva e foco em captação de clientes.
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+  <div class="page" id="topo">
+    <header>
+      <div class="container header-inner">
+        <a class="brand" href="#topo" aria-label="WDL Studio, início">
+          <img src="img/logo-wdl-png.png" alt="WDL Studio">
+          <span><b>WDL Studio</b><small>Design & desenvolvimento</small></span>
+        </a>
+        <div class="nav-desktop">
+          <nav aria-label="Navegação principal">
+            <a href="#servicos">Soluções</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a><a href="#faq">Dúvidas</a>
+          </nav>
+          <button class="btn-header-cta" data-scroll="#contato" type="button">Iniciar projeto <span>↗</span></button>
         </div>
-</div>
-</div>
-</div>
-</section>
-<!-- ===== FAQ (NOVO) - CORRIGIDO ===== -->
-<section id="faq">
-<div class="container">
-<div class="section-header">
-<div class="section-title-block">
-<div class="section-tag">FAQ</div>
-<h2 class="section-title">Dúvidas frequentes</h2>
-<p class="section-sub">
-          Respostas rápidas para quem quer iniciar um projeto com a WDL.
-        </p>
-</div>
-</div>
-<div class="faq reveal" id="faqList">
-<div class="qa">
-<button type="button">
-<span>O que está incluso no projeto?</span>
-<span>+</span>
-</button>
-<div class="a">
-<p>Depende do serviço contratado, mas todos os projetos incluem layout responsivo, visual personalizado, estrutura organizada, botões de contato e ajustes finais antes da entrega.</p>
-</div>
-</div>
-<div class="qa">
-<button type="button">
-<span>Você cria sites para qualquer tipo de negócio?</span>
-<span>+</span>
-</button>
-<div class="a">
-<p>Sim. Desenvolvo sites para empresas, profissionais autônomos, prestadores de serviço, lojas, clínicas, restaurantes, eventos e negócios locais.</p>
-</div>
-</div>
-<div class="qa">
-<button type="button">
-<span>O cardápio digital funciona com QR Code?</span>
-<span>+</span>
-</button>
-<div class="a">
-<p>Sim. O cardápio pode ser acessado por link ou QR Code, facilitando o uso em mesas, balcões, embalagens, redes sociais e WhatsApp.</p>
-</div>
-</div>
-<div class="qa">
-<button type="button">
-<span>O app de agendamento confirma horários automaticamente?</span>
-<span>+</span>
-</button>
-<div class="a">
-<p>O sistema pode ser criado de forma simples, enviando solicitações por WhatsApp ou formulário. Também pode evoluir para uma versão mais completa com painel de controle, dependendo da necessidade do cliente.</p>
-</div>
-</div>
-<div class="qa">
-<button type="button">
-<span>Você faz manutenção depois da entrega?</span>
-<span>+</span>
-</button>
-<div class="a">
-<p>Sim. É possível contratar ajustes pontuais ou um plano mensal para atualizações, alterações de conteúdo e pequenas melhorias.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ===== CONTATO ===== -->
-<section id="contato">
-<div class="container">
-<div class="section-header">
-<div class="section-title-block">
-<div class="section-tag">Contato</div>
-<h2 class="section-title">Vamos criar uma presença digital mais profissional para o seu negócio?</h2>
-<p class="section-sub">
-          Me conte o que você precisa: um site, cardápio digital ou app de agendamento. Vou analisar sua ideia e indicar a melhor solução para o seu objetivo.
-        </p>
-</div>
-</div>
-<div class="contact-glass-wrapper">
-<div class="contact-glass left reveal">
-<div class="contact-stack">
-<div class="info-item">
-<div aria-hidden="true" class="info-icon">
-<svg viewbox="0 0 24 24">
-<path d="M4 6h16v12H4z"></path>
-<path d="M4 7l8 6 8-6"></path>
-</svg>
-</div>
-<div class="info-meta">
-<h4>E-mail</h4>
-<p>enterprise.wdl@gmail.com</p>
-</div>
-</div>
-<div class="info-item">
-<div aria-hidden="true" class="info-icon">
-<svg viewbox="0 0 24 24">
-<path d="M6.5 3.5h11v17h-11z"></path>
-<path d="M10 19.5h4"></path>
-</svg>
-</div>
-<div class="info-meta full">
-<h4>WhatsApp</h4>
-<p>+55 (11) 94803-8444</p>
-<div class="divider"></div>
-<button class="btn-premium btn-whats" data-whatsapp="" type="button">💬 Solicitar orçamento pelo WhatsApp</button>
-</div>
-</div>
-<div class="info-item">
-<div aria-hidden="true" class="info-icon">
-<svg viewbox="0 0 24 24">
-<path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"></path>
-<path d="M2 12h20"></path>
-<path d="M12 2c3.5 3 3.5 17 0 20"></path>
-</svg>
-</div>
-<div class="info-meta">
-<h4>Rede social</h4>
-<div class="social-row">
-<a class="btn-premium btn-ig" href="https://www.instagram.com/wdl.estudiodigital?igsh=MTNmOWIyZGtodzZheQ==" rel="noopener" target="_blank">Instagram</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="contact-glass right reveal">
-<form class="contact-form" id="contactForm">
-<div class="form-row">
-<div>
-<label>Nome completo</label>
-<input name="from_name" placeholder="Seu nome" required="" type="text"/>
-</div>
-<div>
-<label>Nome do negócio</label>
-<input name="business_name" placeholder="Ex: Barbearia, clínica, restaurante..." required="" type="text"/>
-</div>
-</div>
-<div class="form-row">
-<div>
-<label>WhatsApp</label>
-<input name="phone" placeholder="(11) 99999-9999" required="" type="tel"/>
-</div>
-<div>
-<label>E-mail</label>
-<input name="reply_to" placeholder="voce@exemplo.com" required="" type="email"/>
-</div>
-</div>
-<div class="form-row">
-<div>
-<label>Tipo de projeto</label>
-<select name="project_type" required="">
-<option value="">Selecione uma opção</option>
-<option value="Site profissional">Site profissional</option>
-<option value="Cardápio digital">Cardápio digital</option>
-<option value="App de agendamento">App de agendamento</option>
-<option value="Ainda não sei">Ainda não sei</option>
-</select>
-</div>
-<div>
-<label>Prazo desejado</label>
-<input name="deadline" placeholder="Ex: esta semana, próximo mês..." type="text"/>
-</div>
-</div>
-<div>
-<label>Conte um pouco sobre o que você precisa</label>
-<textarea name="message" placeholder="Descreva seu negócio, objetivo e o que você gostaria de criar..." required=""></textarea>
-</div>
-<button class="btn-neon" id="submitBtn" type="submit">Enviar solicitação ✉️</button>
-<p class="mini-info" id="formStatus">Receberei sua solicitação e entrarei em contato para entender melhor o projeto.</p>
-</form>
-</div>
-</div>
-</div>
-</section>
-</main>
-<!-- ===== FOOTER ===== -->
-<footer>
-<div class="container">
-<div class="footer-inner">
-<div><span class="footer-brand">WDL</span> — Sites, cardápios digitais e apps de agendamento.</div>
-<div class="footer-links"><a href="#topo">Topo</a><a href="#servicos">Serviços</a><a href="#processo">Como funciona</a><a href="#projetos">Modelos</a><a href="#contato">Contato</a></div>
-</div>
-</div>
-</footer>
-</div>
-<!-- Preview de modelos -->
-<div aria-hidden="true" class="preview-modal" id="previewModal">
-<div class="preview-backdrop" data-preview-close=""></div>
-<div aria-labelledby="previewTitle" aria-modal="true" class="preview-dialog" role="dialog">
-<div class="preview-header">
-<div>
-<span class="preview-kicker">Prévia do projeto</span>
-<h3 id="previewTitle">Modelo WDL</h3>
-</div>
-<div class="preview-header-actions">
-<button aria-label="Fechar prévia" class="preview-close" data-preview-close="" type="button">×</button>
-</div>
-</div>
-<div class="preview-frame-wrap">
-<iframe id="previewFrame" loading="lazy" title="Prévia do projeto WDL"></iframe>
-</div>
-<p class="preview-note">A prévia é exibida em uma janela dentro do site, mantendo a navegação simples e organizada.</p>
-</div>
-</div>
-<!-- Floating actions -->
-<div aria-label="Ações rápidas" class="float-actions">
-<button aria-label="Abrir WhatsApp" class="fab whats" data-whatsapp="" type="button">💬</button>
-<button aria-label="Voltar ao topo" class="fab top" id="btnTop" type="button">↑</button>
-</div>
-<!-- Firebase -->
-<!-- ===== JS ===== -->
-<script src="script.js?v=20260807-2218"></script></body>
+        <button class="nav-mobile-toggle" id="navToggle" type="button" aria-label="Abrir menu"><span></span></button>
+      </div>
+      <div class="container nav-mobile" id="navMobile">
+        <a href="#servicos">Soluções</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a><a href="#faq">Dúvidas</a><a href="#contato">Iniciar projeto</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <div class="eyebrow"><i></i> Soluções digitais para negócios locais</div>
+            <h1>Seu negócio merece um site que <span>trabalhe por você.</span></h1>
+            <p>Transformamos sua presença digital em uma experiência clara, confiável e pronta para levar o cliente até o WhatsApp.</p>
+            <div class="hero-actions">
+              <button class="btn-primary" data-whatsapp data-service="um projeto digital" type="button">Quero atrair mais clientes <span>↗</span></button>
+              <button class="btn-secondary" data-scroll="#projetos" type="button">Ver projetos</button>
+            </div>
+            <div class="trust-line"><span>✓ Estratégia antes do design</span><span>✓ Experiência mobile</span><span>✓ Atendimento direto</span></div>
+          </div>
+          <div class="hero-visual reveal" aria-label="Exemplo de uma experiência digital criada pela WDL">
+            <div class="visual-glow"></div>
+            <div class="browser-card">
+              <div class="browser-bar"><span><i></i><i></i><i></i></span><small>seunegocio.com.br</small><b>Seguro</b></div>
+              <div class="browser-content">
+                <div class="mock-nav"><strong>MARCA</strong><span>Serviços &nbsp; Sobre &nbsp; Contato</span></div>
+                <div class="mock-hero"><small>ATENDIMENTO ESPECIALIZADO</small><h2>Uma primeira impressão que gera confiança.</h2><p>Informação certa, no momento certo, com uma ação clara.</p><button>Falar com especialista →</button></div>
+                <div class="mock-cards"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="result-chip"><b>Contato facilitado</b><span>do interesse à conversa</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="problem-strip">
+        <div class="container problem-grid">
+          <p><span>Não basta estar online.</span> Seu cliente precisa entender em segundos por que escolher você.</p>
+          <div><b>Clareza</b><small>Oferta fácil de entender</small></div><div><b>Confiança</b><small>Imagem que valoriza</small></div><div><b>Conversão</b><small>Caminho direto ao contato</small></div>
+        </div>
+      </section>
+
+      <section id="servicos">
+        <div class="container">
+          <div class="section-header reveal"><div><div class="section-tag">Soluções</div><h2>O essencial para vender melhor no digital.</h2></div><p>Sem excesso de informação. Cada página tem uma função e cada botão conduz para uma ação.</p></div>
+          <div class="services-grid stagger reveal">
+            <article class="service-card featured"><span class="service-number">01</span><div class="service-icon">↗</div><h3>Site estratégico</h3><p>Posiciona sua marca, apresenta seus diferenciais e transforma interesse em pedidos de orçamento.</p><ul><li>Copy comercial objetiva</li><li>Design exclusivo e responsivo</li><li>WhatsApp e formulário integrados</li></ul><button data-whatsapp data-service="Site estratégico" type="button">Quero esta solução <span>→</span></button></article>
+            <article class="service-card"><span class="service-number">02</span><div class="service-icon">⌁</div><h3>Cardápio digital</h3><p>Organiza sua oferta e reduz o caminho entre a escolha do produto e o pedido.</p><ul><li>Acesso por link ou QR Code</li><li>Categorias fáceis de navegar</li><li>Pedido direcionado ao WhatsApp</li></ul><button data-whatsapp data-service="Cardápio digital" type="button">Quero esta solução <span>→</span></button></article>
+            <article class="service-card"><span class="service-number">03</span><div class="service-icon">◷</div><h3>Agendamento online</h3><p>Facilita a escolha do serviço e do horário para você perder menos oportunidades.</p><ul><li>Fluxo simples para o cliente</li><li>Serviços e horários organizados</li><li>Solicitação centralizada</li></ul><button data-whatsapp data-service="Agendamento online" type="button">Quero esta solução <span>→</span></button></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="projetos" class="work-section">
+        <div class="container">
+          <div class="section-header reveal"><div><div class="section-tag">Projetos selecionados</div><h2>Experiências que mostram, na prática.</h2></div><p>Explore projetos reais e veja como estratégia, estética e usabilidade trabalham juntas.</p></div>
+          <div class="projects-grid stagger reveal">
+            <article class="project-card preview-card" data-preview-title="Site institucional premium" data-preview-url="https://luissantosz.github.io/edel-white-ciosp2026/" role="button" tabindex="0">
+              <div class="project-live-preview"><div class="live-browser-bar"><span>● ● ●</span><b>Site institucional</b></div><div class="live-site-viewport"><iframe class="project-live-frame" data-src="https://luissantosz.github.io/edel-white-ciosp2026/" title="Prévia de site institucional" tabindex="-1" loading="lazy"></iframe></div></div>
+              <div class="project-body"><small>MARCA & POSICIONAMENTO</small><h3>Presença institucional premium</h3><p>Autoridade e clareza para uma marca que precisa se destacar.</p><span>Explorar projeto ↗</span></div>
+            </article>
+            <article class="project-card preview-card" data-preview-title="Cardápio WDL Burger" data-preview-url="https://luissantosz.github.io/wdl-burger/" role="button" tabindex="0">
+              <div class="project-live-preview"><div class="live-browser-bar"><span>● ● ●</span><b>Cardápio digital</b></div><div class="live-site-viewport"><iframe class="project-live-frame" data-src="https://luissantosz.github.io/wdl-burger/" title="Prévia do cardápio WDL Burger" tabindex="-1" loading="lazy"></iframe></div></div>
+              <div class="project-body"><small>GASTRONOMIA & PEDIDOS</small><h3>WDL Burger</h3><p>Produtos em destaque e uma jornada fluida para o pedido.</p><span>Explorar projeto ↗</span></div>
+            </article>
+            <article class="project-card preview-card" data-preview-title="Convite de casamento digital" data-preview-url="https://luissantosz.github.io/convite-casamento/" role="button" tabindex="0">
+              <div class="project-live-preview"><div class="live-browser-bar"><span>● ● ●</span><b>Experiência digital</b></div><div class="live-site-viewport"><iframe class="project-live-frame" data-src="https://luissantosz.github.io/convite-casamento/" title="Prévia de convite digital" tabindex="-1" loading="lazy"></iframe></div></div>
+              <div class="project-body"><small>EVENTO & EXPERIÊNCIA</small><h3>Convite digital</h3><p>Informação, emoção e confirmação em uma única experiência.</p><span>Explorar projeto ↗</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="processo">
+        <div class="container process-layout">
+          <div class="process-intro reveal"><div class="section-tag">Como funciona</div><h2>Do diagnóstico à publicação, sem complicação.</h2><p>Você fala diretamente com quem pensa e desenvolve o projeto. Isso deixa o processo mais ágil, claro e alinhado ao seu negócio.</p><button class="text-link" data-whatsapp data-service="uma conversa de diagnóstico" type="button">Agendar conversa inicial ↗</button></div>
+          <ol class="process-list stagger reveal">
+            <li><span>01</span><div><h3>Diagnóstico</h3><p>Entendemos seu público, seu objetivo e o que impede o cliente de avançar hoje.</p></div></li>
+            <li><span>02</span><div><h3>Estratégia e criação</h3><p>Organizamos a mensagem e criamos a experiência visual com foco na ação principal.</p></div></li>
+            <li><span>03</span><div><h3>Publicação</h3><p>Após sua aprovação, colocamos o projeto no ar pronto para divulgar e captar contatos.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="faq" class="faq-section">
+        <div class="container faq-layout">
+          <div><div class="section-tag">Dúvidas frequentes</div><h2>Antes de começar.</h2></div>
+          <div class="faq" id="faqList">
+            <div class="qa"><button type="button"><span>Qual é o prazo de entrega?</span><span>+</span></button><div class="a"><p>O prazo depende do escopo e começa após o envio do conteúdo. Na conversa inicial você recebe uma estimativa clara, junto com as etapas do projeto.</p></div></div>
+            <div class="qa"><button type="button"><span>Preciso ter textos e imagens prontos?</span><span>+</span></button><div class="a"><p>Não. A WDL orienta a organização do conteúdo e define com você o que realmente precisa aparecer para apresentar e vender sua solução.</p></div></div>
+            <div class="qa"><button type="button"><span>O site funciona bem no celular?</span><span>+</span></button><div class="a"><p>Sim. Todos os projetos são responsivos e pensados para oferecer uma navegação clara em celulares, tablets e computadores.</p></div></div>
+            <div class="qa"><button type="button"><span>Posso solicitar alterações depois?</span><span>+</span></button><div class="a"><p>Sim. Os ajustes previstos são feitos antes da publicação, e você também pode contratar atualizações pontuais ou acompanhamento contínuo.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" class="contact-section">
+        <div class="container contact-shell">
+          <div class="contact-copy reveal"><div class="section-tag">Vamos conversar</div><h2>Seu próximo cliente pode estar procurando você agora.</h2><p>Conte brevemente sobre seu negócio. Em até 1 dia útil, retorno para entender o cenário e indicar o melhor caminho.</p><div class="contact-direct"><small>Prefere falar agora?</small><button data-whatsapp type="button">Conversar pelo WhatsApp ↗</button></div></div>
+          <form class="contact-form reveal" id="contactForm">
+            <div class="form-row"><label>Como podemos chamar você?<input name="from_name" placeholder="Seu nome" required></label><label>Qual é o seu WhatsApp?<input name="phone" type="tel" placeholder="(11) 99999-9999" required></label></div>
+            <label>Qual solução você procura?<select name="project_type" required><option value="">Selecione</option><option>Site estratégico</option><option>Cardápio digital</option><option>Agendamento online</option><option>Preciso de orientação</option></select></label>
+            <label>Qual é o principal objetivo do projeto?<textarea name="message" placeholder="Ex.: receber mais orçamentos, organizar pedidos..." required></textarea></label>
+            <input name="reply_to" type="email" placeholder="Seu melhor e-mail (opcional)">
+            <button class="btn-primary" id="submitBtn" type="submit">Solicitar diagnóstico <span>↗</span></button><p id="formStatus" class="form-status">Sem compromisso. Seus dados não serão compartilhados.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer><div class="container footer-inner"><a class="brand" href="#topo"><img src="img/logo-wdl-png.png" alt=""><span><b>WDL Studio</b><small>Design & desenvolvimento</small></span></a><p>Sites que comunicam valor e criam oportunidades.</p><div><a href="https://www.instagram.com/wdl.estudiodigital" target="_blank" rel="noopener">Instagram ↗</a><a href="#contato">Contato</a></div></div></footer>
+  </div>
+
+  <div class="preview-modal" id="previewModal" aria-hidden="true"><div class="preview-backdrop" data-preview-close></div><div class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="previewTitle"><div class="preview-header"><div><small>PROJETO WDL</small><h3 id="previewTitle">Projeto</h3></div><button class="preview-close" data-preview-close type="button" aria-label="Fechar prévia">×</button></div><iframe id="previewFrame" title="Prévia do projeto" loading="lazy"></iframe></div></div>
+  <button class="btn-top" id="btnTop" type="button" aria-label="Voltar ao topo">↑</button>
+  <script src="script.js?v=20260902"></script>
+</body>
 </html>
