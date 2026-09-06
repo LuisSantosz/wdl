@@ -1,0 +1,36 @@
+WDL — SITE CORRIGIDO PARA PUBLICAÇÃO
+
+IMPORTANTE:
+Os arquivos enviados estavam com nomes versionados, por exemplo:
+- index(20260807-215918).html
+- style(20260807-215918).css
+- script(20260807-215918).js
+
+O Firebase Hosting precisa do arquivo principal como index.html.
+Esta pasta já está com os nomes corretos.
+
+ALTERAÇÕES:
+1. Card 2:
+   Convite de casamento digital
+   https://luissantosz.github.io/convite-casamento/
+
+2. Card 3:
+   Cardápio WDL Burger
+   https://luissantosz.github.io/wdl-burger/
+
+3. Os quatro cards possuem miniaturas ao vivo usando os respectivos links.
+4. Novas animações de entrada, hover, profundidade e microinterações.
+5. Cache busting no HTML: versão 20260807-2205.
+6. firebase.json configurado para evitar cache antigo durante as atualizações.
+7. Responsividade mobile preservada.
+
+PUBLICAÇÃO:
+Abra o terminal nesta pasta e execute:
+
+firebase deploy
+
+ATENÇÃO SOBRE A LOGO:
+O HTML continua usando:
+img/logo-wdl-png.png
+
+Se sua pasta atual já possui a pasta "img", mantenha-a no mesmo diretório.
