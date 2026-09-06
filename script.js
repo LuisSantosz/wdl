@@ -34,18 +34,28 @@ document.querySelectorAll('[data-preview]').forEach(button => button.addEventLis
   previewStatus.hidden = false;
   frame.title = 'Prévia: ' + button.dataset.title;
   frame.src = button.dataset.preview;
+  dialog.returnValue = '';
   dialog.showModal();
+  document.body.classList.add('preview-open');
   previewTimer = setTimeout(() => { previewStatus.textContent = 'A experiência está demorando para carregar. Feche e tente novamente.'; }, 18000);
 }));
 document.querySelector('#preview-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
-dialog.addEventListener('close', () => { clearTimeout(previewTimer); frame.removeAttribute('src'); trigger?.focus(); });
+dialog.addEventListener('close', () => {
+  document.body.classList.remove('preview-open');
+  clearTimeout(previewTimer);
+  frame.removeAttribute('src');
+  if (dialog.returnValue === 'contact') {
+    document.querySelector('#contato').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    whatsapp.focus({ preventScroll: true });
+  } else {
+    trigger?.focus({ preventScroll: true });
+  }
+});
 document.querySelector('#preview-contact').addEventListener('click', () => {
   const project = trigger?.dataset.title || 'um dos modelos';
   whatsapp.href = 'https://wa.me/5511948038444?text=' + encodeURIComponent(`Olá, Luis! Gostei do projeto ${project} no site da WDL e quero criar algo com a minha identidade.`);
-  dialog.close();
-  document.querySelector('#contato').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  whatsapp.focus({ preventScroll: true });
+  dialog.close('contact');
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
 const form = document.querySelector('#contactForm');
