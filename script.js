@@ -34,6 +34,7 @@ document.querySelectorAll('[data-preview]').forEach(button => button.addEventLis
   previewStatus.hidden = false;
   frame.title = 'Prévia: ' + button.dataset.title;
   frame.src = button.dataset.preview;
+  document.querySelector('#preview-external').href = button.dataset.preview;
   dialog.returnValue = '';
   dialog.showModal();
   document.body.classList.add('preview-open');
