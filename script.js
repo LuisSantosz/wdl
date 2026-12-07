@@ -14,7 +14,7 @@ const whatsapp = document.querySelector('.whatsapp-link');
 document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
   const service = link.dataset.service;
   document.querySelector('#project-type').value = service;
-  whatsapp.href = 'https://wa.me/5511948038444?text=' + encodeURIComponent(`Olá, Luis! Vi o site da WDL e tenho interesse em ${service.toLowerCase()}. Vamos conversar sobre minha ideia?`);
+  whatsapp.href = 'https://wa.me/5511966442591?text=' + encodeURIComponent(`Olá, Luis! Vi o site da WDL e tenho interesse em ${service.toLowerCase()}. Vamos conversar sobre minha ideia?`);
 }));
 const dialog = document.querySelector('#preview-dialog');
 const frame = document.querySelector('#preview-frame');
@@ -54,7 +54,7 @@ dialog.addEventListener('close', () => {
 });
 document.querySelector('#preview-contact').addEventListener('click', () => {
   const project = trigger?.dataset.title || 'um dos modelos';
-  whatsapp.href = 'https://wa.me/5511948038444?text=' + encodeURIComponent(`Olá, Luis! Gostei do projeto ${project} no site da WDL e quero criar algo com a minha identidade.`);
+  whatsapp.href = 'https://wa.me/5511966442591?text=' + encodeURIComponent(`Olá, Luis! Gostei do projeto ${project} no site da WDL e quero criar algo com a minha identidade.`);
   dialog.close('contact');
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
